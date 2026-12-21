@@ -1,5 +1,5 @@
 .env
+*.bak
+*.npy
 storage/
 __pycache__/
-core/__pycache__/
-*.pyc
