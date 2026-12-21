@@ -254,31 +254,92 @@
   </script>
 
 <!-- AUTO_IMPORTS_START -->
-<section id="auto-imports-box" style="width:100%;max-width:100%;box-sizing:border-box;flex:0 0 100%;margin:16px 0;padding:12px;border:1px solid #334155;border-radius:12px;background:#0f172a;overflow:hidden">
-  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-    <h3 style="margin:0;font-size:15px">ملفات البوتات المجمعة</h3>
-    <span id="auto-imports-count" style="font-size:13px;opacity:.85">العدد: ...</span>
+<section id="auto-imports-box" style="width:100%;max-width:100%;box-sizing:border-box;flex:0 0 100%;margin:16px 0;padding:14px;border:1px solid #334155;border-radius:14px;background:#0b1220;color:#e2e8f0;overflow:hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+    <div>
+      <h3 style="margin:0;font-size:16px">مركز أوامر وملفات البوتات</h3>
+      <small id="auto-imports-count" style="opacity:.75">جاري التحميل...</small>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button type="button" class="mido-flt" data-flt="all" style="padding:6px 10px;border-radius:8px;border:1px solid #475569;background:#1d4ed8;color:#fff;cursor:pointer">الكل</button>
+      <button type="button" class="mido-flt" data-flt="py" style="padding:6px 10px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#fff;cursor:pointer">Python</button>
+      <button type="button" class="mido-flt" data-flt="web" style="padding:6px 10px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#fff;cursor:pointer">HTML/JS</button>
+      <button type="button" class="mido-flt" data-flt="other" style="padding:6px 10px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#fff;cursor:pointer">أخرى</button>
+    </div>
   </div>
-  <input id="auto-imports-search" type="search" placeholder="ابحث عن بوت أو ملف..." style="width:100%;box-sizing:border-box;margin:10px 0;padding:8px 10px;border-radius:8px;border:1px solid #334155;background:#020617;color:#fff">
-  <div id="auto-imports-list" style="max-height:280px;overflow:auto;font-size:13px">جاري التحميل...</div>
+  <input id="auto-imports-search" type="search" placeholder="ابحث باسم البوت أو الملف..." style="width:100%;box-sizing:border-box;margin-bottom:10px;padding:9px 12px;border-radius:10px;border:1px solid #334155;background:#020617;color:#fff">
+  <div id="auto-imports-toast" style="min-height:20px;font-size:12px;color:#38bdf8;margin-bottom:6px"></div>
+  <div id="auto-imports-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;max-height:420px;overflow:auto"></div>
   <script>
     (function(){
-      fetch('./imports/manifest.json?v=' + Date.now()).then(r=>r.json()).then(d=>{
-        const listEl = document.getElementById('auto-imports-list');
-        const countEl = document.getElementById('auto-imports-count');
-        const searchEl = document.getElementById('auto-imports-search');
-        const items = d.items || [];
-        countEl.textContent = 'العدد: ' + items.length;
-        const render = (q='') => {
-          const ql = q.trim().toLowerCase();
-          const filtered = ql ? items.filter(i => (i.name + ' ' + i.path).toLowerCase().includes(ql)) : items;
-          listEl.innerHTML = '<ul style="margin:0;padding-right:18px">' +
-            filtered.slice(0,300).map(i => `<li style="margin:4px 0;word-break:break-all"><a href="./${i.path}">${i.name}</a></li>`).join('') +
-            '</ul>';
-        };
+      const listEl = document.getElementById('auto-imports-list');
+      const countEl = document.getElementById('auto-imports-count');
+      const searchEl = document.getElementById('auto-imports-search');
+      const toastEl = document.getElementById('auto-imports-toast');
+      const fltBtns = Array.from(document.querySelectorAll('.mido-flt'));
+      let items = [], activeFlt = 'all';
+
+      const toast = (msg) => {
+        toastEl.textContent = msg;
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => toastEl.textContent = '', 2200);
+      };
+      const copyTxt = (txt, label) => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(()=>toast('تم نسخ ' + label)).catch(()=>fallbackCopy(txt, label));
+        } else fallbackCopy(txt, label);
+      };
+      const fallbackCopy = (txt, label) => {
+        const ta = document.createElement('textarea');
+        ta.value = txt; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); toast('تم نسخ ' + label); } catch(e){}
+        ta.remove();
+      };
+      const cmdFor = (it) => {
+        if (it.ext === '.py') return `python3 ~/mido-hub/${it.path}`;
+        if (it.ext === '.js') return `node ~/mido-hub/${it.path}`;
+        return `ls -la ~/mido-hub/${it.path}`;
+      };
+      const matchFlt = (it) => {
+        if (activeFlt === 'all') return true;
+        if (activeFlt === 'py') return it.ext === '.py';
+        if (activeFlt === 'web') return it.ext === '.html' || it.ext === '.js';
+        return !['.py','.html','.js'].includes(it.ext);
+      };
+      const render = () => {
+        const q = searchEl.value.trim().toLowerCase();
+        const rows = items.filter(it => matchFlt(it) && (!q || (it.name+' '+it.path).toLowerCase().includes(q)));
+        countEl.textContent = `المعروض: ${rows.length} من أصل ${items.length}`;
+        listEl.innerHTML = rows.slice(0,250).map((it, idx) => `
+          <div style="border:1px solid #1e293b;background:#0f172a;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px">
+            <div style="font-weight:700;font-size:13px;word-break:break-all">${it.name}</div>
+            <div style="font-size:11px;opacity:.65;word-break:break-all">${it.ext || 'file'}</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <a href="./${it.path}" style="text-decoration:none;padding:5px 9px;border-radius:7px;background:#2563eb;color:#fff;font-size:12px">فتح</a>
+              <button type="button" data-idx="${idx}" data-act="cmd" style="padding:5px 9px;border-radius:7px;border:1px solid #334155;background:#1e293b;color:#38bdf8;font-size:12px;cursor:pointer">أمر تشغيل</button>
+              <button type="button" data-idx="${idx}" data-act="path" style="padding:5px 9px;border-radius:7px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;font-size:12px;cursor:pointer">نسخ المسار</button>
+            </div>
+          </div>
+        `).join('');
+        listEl.querySelectorAll('button[data-act]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const it = rows[Number(btn.dataset.idx)];
+            if (!it) return;
+            if (btn.dataset.act === 'cmd') copyTxt(cmdFor(it), 'أمر التشغيل');
+            else copyTxt(it.path, 'المسار');
+          });
+        });
+      };
+      fltBtns.forEach(b => b.addEventListener('click', () => {
+        activeFlt = b.dataset.flt;
+        fltBtns.forEach(x => x.style.background = x === b ? '#1d4ed8' : '#1e293b');
         render();
-        searchEl.addEventListener('input', e => render(e.target.value));
-      }).catch(()=>{});
+      }));
+      searchEl.addEventListener('input', render);
+      fetch('./imports/manifest.json?v=' + Date.now()).then(r=>r.json()).then(d=>{
+        items = d.items || [];
+        render();
+      }).catch(()=>{ countEl.textContent = 'تعذر تحميل القائمة'; });
     })();
   </script>
 </section>
