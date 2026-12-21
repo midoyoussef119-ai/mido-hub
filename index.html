@@ -254,14 +254,32 @@
   </script>
 
 <!-- AUTO_IMPORTS_START -->
-<section id="auto-imports-box" style="margin:16px;padding:12px;border:1px solid #444;border-radius:10px">
-  <h3>ملفات البوتات المجمعة (Imports)</h3>
-  <div id="auto-imports-list">جاري التحميل...</div>
+<section id="auto-imports-box" style="width:100%;max-width:100%;box-sizing:border-box;flex:0 0 100%;margin:16px 0;padding:12px;border:1px solid #334155;border-radius:12px;background:#0f172a;overflow:hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+    <h3 style="margin:0;font-size:15px">ملفات البوتات المجمعة</h3>
+    <span id="auto-imports-count" style="font-size:13px;opacity:.85">العدد: ...</span>
+  </div>
+  <input id="auto-imports-search" type="search" placeholder="ابحث عن بوت أو ملف..." style="width:100%;box-sizing:border-box;margin:10px 0;padding:8px 10px;border-radius:8px;border:1px solid #334155;background:#020617;color:#fff">
+  <div id="auto-imports-list" style="max-height:280px;overflow:auto;font-size:13px">جاري التحميل...</div>
   <script>
-    fetch('./imports/manifest.json').then(r=>r.json()).then(d=>{
-      const el = document.getElementById('auto-imports-list');
-      el.innerHTML = 'العدد: ' + d.count + '<ul>' + d.items.slice(0,200).map(i=>`<li><a href="./${i.path}">${i.name}</a></li>`).join('') + '</ul>';
-    }).catch(()=>{});
+    (function(){
+      fetch('./imports/manifest.json?v=' + Date.now()).then(r=>r.json()).then(d=>{
+        const listEl = document.getElementById('auto-imports-list');
+        const countEl = document.getElementById('auto-imports-count');
+        const searchEl = document.getElementById('auto-imports-search');
+        const items = d.items || [];
+        countEl.textContent = 'العدد: ' + items.length;
+        const render = (q='') => {
+          const ql = q.trim().toLowerCase();
+          const filtered = ql ? items.filter(i => (i.name + ' ' + i.path).toLowerCase().includes(ql)) : items;
+          listEl.innerHTML = '<ul style="margin:0;padding-right:18px">' +
+            filtered.slice(0,300).map(i => `<li style="margin:4px 0;word-break:break-all"><a href="./${i.path}">${i.name}</a></li>`).join('') +
+            '</ul>';
+        };
+        render();
+        searchEl.addEventListener('input', e => render(e.target.value));
+      }).catch(()=>{});
+    })();
   </script>
 </section>
 <!-- AUTO_IMPORTS_END -->
