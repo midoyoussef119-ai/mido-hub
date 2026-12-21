@@ -1,0 +1,15 @@
+{
+  "name": "Mido_Boss1 Hub",
+  "short_name": "Mido Hub",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0f19",
+  "theme_color": "#38bdf8",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/1087/1087840.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -72,6 +72,8 @@
     .card p { color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
     footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 12px 0; }
   </style>
+<link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#38bdf8" />
 </head>
 <body>
   <div class="container">
@@ -104,5 +106,10 @@
       © 2026 Mido_Boss1 — Hosted on GitHub Pages
     </footer>
   </div>
+<script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+  </script>
 </body>
 </html>
