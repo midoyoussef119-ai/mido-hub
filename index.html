@@ -252,107 +252,15 @@
       navigator.serviceWorker.register('./sw.js');
     }
   </script>
-
 <!-- AUTO_IMPORTS_START -->
-<section id="mido-color-deck" style="width:100%;max-width:100%;box-sizing:border-box;margin:14px 0;padding:16px;border-radius:18px;background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 100%);border:1px solid #475569;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif">
-  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
-    <div>
-      <div style="font-size:18px;font-weight:800;letter-spacing:.2px">لوحة أزرار Mido Hub</div>
-      <div id="mido-deck-sub" style="font-size:12px;color:#cbd5e1">جاري تحميل 225 عنصر وأوامر جاهزة...</div>
-    </div>
-    <div id="mido-deck-toast" style="font-size:12px;padding:6px 12px;border-radius:999px;background:rgba(16,185,129,.18);color:#6ee7b7;border:1px solid rgba(16,185,129,.4);display:none"></div>
-  </div>
-
-  <div style="font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:8px">أزرار الأنظمة والأدوات (نسخ أمر فوري)</div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:14px">
-    <button type="button" class="mido-cmd-btn" data-cmd="pkg update -y && pkg upgrade -y && pkg install -y python git curl wget" style="padding:12px;border:0;border-radius:12px;background:linear-gradient(135deg,#059669,#10b981);color:#fff;font-weight:700;cursor:pointer">Termux Setup</button>
-    <button type="button" class="mido-cmd-btn" data-cmd="pkg install -y proot-distro && proot-distro install kali && proot-distro login kali" style="padding:12px;border:0;border-radius:12px;background:linear-gradient(135deg,#dc2626,#f97316);color:#fff;font-weight:700;cursor:pointer">Kali Linux</button>
-    <button type="button" class="mido-cmd-btn" data-cmd="cd ~/mido-hub && git status && git pull origin main" style="padding:12px;border:0;border-radius:12px;background:linear-gradient(135deg,#2563eb,#38bdf8);color:#fff;font-weight:700;cursor:pointer">Git Sync</button>
-    <button type="button" class="mido-cmd-btn" data-cmd="find ~/mido-hub/imports -maxdepth 4 -type f | head -n 50" style="padding:12px;border:0;border-radius:12px;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-weight:700;cursor:pointer">جرد البوتات</button>
-  </div>
-
-  <div style="font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:8px">مواقع سريعة</div>
-  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px">
-    <a href="https://github.com/midoyoussef119-ai/mido-hub" target="_blank" rel="noopener" style="text-decoration:none;padding:9px 14px;border-radius:10px;background:#1d4ed8;color:#fff;font-weight:700;font-size:13px">GitHub Repo</a>
-    <a href="https://wiki.termux.com/" target="_blank" rel="noopener" style="text-decoration:none;padding:9px 14px;border-radius:10px;background:#0f766e;color:#fff;font-weight:700;font-size:13px">Termux Wiki</a>
-    <a href="https://www.kali.org/docs/" target="_blank" rel="noopener" style="text-decoration:none;padding:9px 14px;border-radius:10px;background:#b91c1c;color:#fff;font-weight:700;font-size:13px">Kali Docs</a>
-    <a href="./imports/manifest.json" target="_blank" rel="noopener" style="text-decoration:none;padding:9px 14px;border-radius:10px;background:#7e22ce;color:#fff;font-weight:700;font-size:13px">Manifest JSON</a>
-  </div>
-
-  <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px">
-    <button type="button" class="mido-tab" data-t="all" style="padding:7px 12px;border-radius:9px;border:0;background:#3b82f6;color:#fff;font-weight:700;cursor:pointer">الكل</button>
-    <button type="button" class="mido-tab" data-t="py" style="padding:7px 12px;border-radius:9px;border:0;background:#f59e0b;color:#111827;font-weight:700;cursor:pointer">Python</button>
-    <button type="button" class="mido-tab" data-t="web" style="padding:7px 12px;border-radius:9px;border:0;background:#06b6d4;color:#082f49;font-weight:700;cursor:pointer">HTML/JS</button>
-    <button type="button" class="mido-tab" data-t="other" style="padding:7px 12px;border-radius:9px;border:0;background:#a855f7;color:#fff;font-weight:700;cursor:pointer">أخرى</button>
-    <input id="mido-deck-q" type="search" placeholder="ابحث في الملفات..." style="flex:1;min-width:180px;padding:8px 12px;border-radius:10px;border:1px solid #475569;background:#020617;color:#fff">
-  </div>
-
-  <div id="mido-deck-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;max-height:430px;overflow:auto"></div>
-
+<section id="auto-imports-box" style="margin:16px;padding:12px;border:1px solid #444;border-radius:10px">
+  <h3>ملفات البوتات المجمعة (Imports)</h3>
+  <div id="auto-imports-list">جاري التحميل...</div>
   <script>
-    (function(){
-      const grid = document.getElementById('mido-deck-grid');
-      const sub = document.getElementById('mido-deck-sub');
-      const qEl = document.getElementById('mido-deck-q');
-      const toast = document.getElementById('mido-deck-toast');
-      const tabs = Array.from(document.querySelectorAll('.mido-tab'));
-      let items = [], tab = 'all';
-
-      const showToast = (msg) => {
-        toast.textContent = msg;
-        toast.style.display = 'inline-block';
-        clearTimeout(toast._t);
-        toast._t = setTimeout(() => { toast.style.display = 'none'; }, 2000);
-      };
-      const copyText = (txt, label) => {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).then(() => showToast('تم نسخ ' + label)).catch(() => fb(txt, label));
-        } else fb(txt, label);
-      };
-      const fb = (txt, label) => {
-        const ta = document.createElement('textarea');
-        ta.value = txt; document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); showToast('تم نسخ ' + label); } catch(e){}
-        ta.remove();
-      };
-      document.querySelectorAll('.mido-cmd-btn').forEach(b => {
-        b.addEventListener('click', () => copyText(b.dataset.cmd, b.textContent.trim()));
-      });
-      const cmdFor = (it) => it.ext === '.py' ? `python3 ~/mido-hub/${it.path}` : (it.ext === '.js' ? `node ~/mido-hub/${it.path}` : `ls -la ~/mido-hub/${it.path}`);
-      const matchTab = (it) => {
-        if (tab === 'all') return true;
-        if (tab === 'py') return it.ext === '.py';
-        if (tab === 'web') return it.ext === '.html' || it.ext === '.js';
-        return !['.py','.html','.js'].includes(it.ext);
-      };
-      const render = () => {
-        const q = qEl.value.trim().toLowerCase();
-        const rows = items.filter(it => matchTab(it) && (!q || (it.name+' '+it.path).toLowerCase().includes(q)));
-        sub.textContent = `المعروض: ${rows.length} من أصل ${items.length} عنصر`;
-        grid.innerHTML = rows.slice(0,250).map((it, i) => `
-          <div style="background:rgba(15,23,42,.92);border:1px solid #334155;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px">
-            <div style="font-size:13px;font-weight:700;word-break:break-all">${it.name}</div>
-            <div style="font-size:11px;color:#94a3b8">${it.ext || 'file'}</div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap">
-              <a href="./${it.path}" style="text-decoration:none;padding:6px 10px;border-radius:8px;background:#2563eb;color:#fff;font-size:12px;font-weight:700">فتح</a>
-              <button type="button" data-i="${i}" data-k="cmd" style="padding:6px 10px;border:0;border-radius:8px;background:#10b981;color:#052e16;font-size:12px;font-weight:700;cursor:pointer">تشغيل</button>
-              <button type="button" data-i="${i}" data-k="path" style="padding:6px 10px;border:0;border-radius:8px;background:#f59e0b;color:#111827;font-size:12px;font-weight:700;cursor:pointer">نسخ</button>
-            </div>
-          </div>
-        `).join('');
-        grid.querySelectorAll('button[data-k]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const it = rows[Number(btn.dataset.i)];
-            if (!it) return;
-            if (btn.dataset.k === 'cmd') copyText(cmdFor(it), 'أمر التشغيل');
-            else copyText(it.path, 'المسار');
-          });
-        });
-      };
-      tabs.forEach(t => t.addEventListener('click', () => { tab = t.dataset.t; render(); }));
-      qEl.addEventListener('input', render);
-      fetch('./imports/manifest.json?v=' + Date.now()).then(r => r.json()).then(d => { items = d.items || []; render(); }).catch(() => { sub.textContent = 'تعذر تحميل manifest.json'; });
-    })();
+    fetch('./imports/manifest.json').then(r=>r.json()).then(d=>{
+      const el = document.getElementById('auto-imports-list');
+      el.innerHTML = 'العدد: ' + d.count + '<ul>' + d.items.slice(0,200).map(i=>`<li><a href="./${i.path}">${i.name}</a></li>`).join('') + '</ul>';
+    }).catch(()=>{});
   </script>
 </section>
 <!-- AUTO_IMPORTS_END -->
