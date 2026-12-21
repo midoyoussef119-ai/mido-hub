@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mido_Boss1 Hub | مركز التحكم</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#38bdf8" />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131b2e;
+      --card2: #19243d;
+      --accent: #38bdf8;
+      --accent2: #6366f1;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 40px;
+      display: flex;
+      justify-content: center;
+    }
+    .app { width: 100%; max-width: 820px; }
+    .header {
+      background: rgba(19, 27, 46, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .header h1 {
+      font-size: 1.65rem;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .header p { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 11px 8px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      color: #fff;
+      border-color: transparent;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .card h3 { color: var(--accent); margin-bottom: 8px; font-size: 1.05rem; }
+    .card p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 12px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: none;
+      cursor: pointer;
+      margin: 4px 4px 0 0;
+    }
+    .btn-primary { background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #fff; }
+    .btn-ghost { background: var(--card2); color: var(--text); border: 1px solid var(--border); }
+    pre {
+      background: #070b14;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      color: #e2e8f0;
+      font-size: 0.82rem;
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+      margin-top: 8px;
+    }
+    .file-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .file-row:last-child { border-bottom: none; }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #38bdf8;
+      border: 1px solid #38bdf8;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div>
+        <h1>Mido_Boss1 Hub</h1>
+        <p>بوتات • كورسات • ملفات المشروع • أوامر Termux</p>
+      </div>
+      <button class="btn btn-ghost" onclick="copyText(location.href, 'تم نسخ رابط التطبيق')">نسخ الرابط</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('home', this)">الرئيسية</button>
+      <button class="tab-btn" onclick="openTab('courses', this)">الكورسات</button>
+      <button class="tab-btn" onclick="openTab('files', this)">الملفات</button>
+      <button class="tab-btn" onclick="openTab('cmds', this)">الأوامر</button>
+    </div>
+
+    <section id="home" class="panel active">
+      <div class="grid">
+        <div class="card">
+          <h3>🤖 بوت الخدمات</h3>
+          <p>الوصول المباشر إلى بوت تليجرام لإدارة الاستفسارات والقوائم.</p>
+          <a class="btn btn-primary" href="https://t.me/roks_hub_2026_bot" target="_blank">فتح البوت</a>
+        </div>
+        <div class="card">
+          <h3>📦 مستودع GitHub</h3>
+          <p>استعراض الكود، الفروع، وإصدارات المشروع مباشرة.</p>
+          <a class="btn btn-primary" href="https://github.com/midoyoussef119-ai/mido-hub" target="_blank">فتح الريبو</a>
+          <a class="btn btn-ghost" href="https://github.com/midoyoussef119-ai/mido-hub/releases" target="_blank">الإصدارات</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="courses" class="panel">
+      <div class="grid">
+        <div class="card">
+          <h3>🐍 Python</h3>
+          <p>أساسيات المتغيرات، الدوال، وبناء السكربتات والأتمتة.</p>
+          <button class="btn btn-ghost" onclick="copyText('def greet(name):\n    return f\"Hello {name}\"', 'تم نسخ كود Python')">نسخ مثال</button>
+        </div>
+        <div class="card">
+          <h3>⚡ JavaScript</h3>
+          <p>التحكم في العناصر، الأحداث، والربط مع واجهات الويب.</p>
+          <button class="btn btn-ghost" onclick="copyText('const hub = { owner: \"Mido_Boss1\", ready: true };', 'تم نسخ كود JS')">نسخ مثال</button>
+        </div>
+        <div class="card">
+          <h3>🌐 HTML & CSS</h3>
+          <p>بناء الصفحات المتجاوبة، البطاقات، وتطبيقات الويب PWA.</p>
+          <button class="btn btn-ghost" onclick="copyText('<button class=\"btn\">ابدأ الآن</button>', 'تم نسخ كود HTML')">نسخ مثال</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="files" class="panel">
+      <div class="card">
+        <h3>📁 ملفات المشروع على GitHub</h3>
+        <div class="file-row">
+          <span>index.html — الواجهة الرئيسية والتبويبات</span>
+          <a class="btn btn-ghost" href="https://github.com/midoyoussef119-ai/mido-hub/blob/main/index.html" target="_blank">عرض</a>
+        </div>
+        <div class="file-row">
+          <span>manifest.json — إعدادات تثبيت التطبيق</span>
+          <a class="btn btn-ghost" href="https://github.com/midoyoussef119-ai/mido-hub/blob/main/manifest.json" target="_blank">عرض</a>
+        </div>
+        <div class="file-row">
+          <span>sw.js — الكاش والتحديث التلقائي</span>
+          <a class="btn btn-ghost" href="https://github.com/midoyoussef119-ai/mido-hub/blob/main/sw.js" target="_blank">عرض</a>
+        </div>
+        <div class="file-row">
+          <span>نسخة ZIP كاملة للمشروع</span>
+          <a class="btn btn-primary" href="https://github.com/midoyoussef119-ai/mido-hub/archive/refs/heads/main.zip">تحميل ZIP</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="cmds" class="panel">
+      <div class="card">
+        <h3>💻 أوامر سريعة لـ Termux</h3>
+        <p>فحص حالة البناء على GitHub Pages:</p>
+        <pre id="cmd1">gh api repos/midoyoussef119-ai/mido-hub/pages/builds --jq '.[0].status'</pre>
+        <button class="btn btn-ghost" onclick="copyFromId('cmd1')">نسخ الأمر</button>
+
+        <p style="margin-top:14px;">رفع أي تعديل جديد على الموقع:</p>
+        <pre id="cmd2">cd ~/mido-hub && git add . && git commit -m "Update hub" && git push</pre>
+        <button class="btn btn-ghost" onclick="copyFromId('cmd2')">نسخ الأمر</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast">تم النسخ</div>
+
+  <script>
+    function openTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1800);
+    }
+    function copyText(text, msg) {
+      navigator.clipboard?.writeText(text);
+      showToast(msg || 'تم النسخ');
+    }
+    function copyFromId(id) {
+      const el = document.getElementById(id);
+      copyText(el.textContent.trim(), 'تم نسخ الأمر');
+    }
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+  </script>
+
+
+
+
+
+
+
+
+<!-- AUTO_IMPORTS_START -->
+<style id="mido-hub-clean-css">
+  html,body{max-width:100%!important;overflow-x:hidden!important;min-height:100vh;background:#030407!important}
+  body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),
+      radial-gradient(circle at 50% 8%,rgba(220,38,38,.42),transparent 46%),
+      radial-gradient(circle at 85% 90%,rgba(127,29,29,.45),transparent 52%),
+      linear-gradient(180deg,#040509 0%,#160409 55%,#030407 100%);
+    animation:midoGlitchBg 4s steps(2,end) infinite}
+  @keyframes midoGlitchBg{0%{filter:hue-rotate(0deg) contrast(1.08)}50%{filter:hue-rotate(-8deg) contrast(1.2)}100%{filter:hue-rotate(0deg) contrast(1.08)}}
+  #mido-splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;
+    background:radial-gradient(circle at center,rgba(127,29,29,.65) 0%,#020305 74%);color:#f8fafc;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;transition:opacity .35s ease}
+  #mido-splash .box{width:100%;max-width:360px;padding:22px;border:1px solid rgba(239,68,68,.85);border-radius:16px;
+    background:rgba(6,8,14,.96);box-shadow:0 0 55px rgba(220,38,38,.55);text-align:right;direction:rtl}
+  .mido-skull{font-size:34px;text-align:center;filter:drop-shadow(0 0 12px rgba(239,68,68,.9));animation:midoShake 1.6s infinite}
+  @keyframes midoShake{0%,92%,100%{transform:translateX(0)}94%{transform:translateX(-3px)}96%{transform:translateX(3px)}}
+  .mido-bar{width:100%;height:10px;border-radius:999px;background:#111827;border:1px solid #450a0a;overflow:hidden;margin:10px 0}
+  .mido-bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#991b1b,#ef4444,#f87171);transition:width .25s ease}
+  .mido-log{font-size:11px;color:#fca5a5;min-height:48px;line-height:1.5;background:#090b12;border:1px solid #271016;border-radius:10px;padding:8px;margin-bottom:10px}
+  .mido-code-row{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px}
+  .mido-code-in{background:#090b12;border:1px solid #7f1d1d;color:#fecaca;border-radius:10px;padding:9px 10px;font-size:12px}
+  #mido-clean-portal{position:relative;z-index:50;width:100%;max-width:980px;margin:14px auto;padding:14px;box-sizing:border-box;
+    border-radius:18px;background:rgba(9,12,20,.94);border:1px solid rgba(239,68,68,.45);color:#f8fafc;
+    font-family:system-ui,-apple-system,sans-serif;direction:rtl;box-shadow:0 14px 45px rgba(0,0,0,.75)}
+  .mido-header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .mido-top-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+  .mido-acc{background:rgba(15,20,33,.95);border:1px solid #263248;border-radius:14px;margin-bottom:10px;overflow:hidden}
+  .mido-sum{list-style:none;cursor:pointer;padding:13px 14px;font-weight:800;font-size:14px;display:flex;align-items:center;gap:10px;background:#190d16}
+  .mido-sum::-webkit-details-marker{display:none}
+  .mido-pill{width:10px;height:20px;border-radius:6px;flex:0 0 10px}
+  .mido-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px}
+  @media(min-width:700px){.mido-btns{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .mido-btn{width:100%;box-sizing:border-box;border:1px solid #334155;border-radius:10px;padding:10px 8px;background:#0b101b;color:#f8fafc;
+    font-weight:700;font-size:12px;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center;min-height:42px;cursor:pointer}
+  .mido-btn:active{transform:scale(.98)}
+  .b-green{background:#10b981}.b-red{background:#ef4444}.b-blue{background:#2563eb}.b-amber{background:#f59e0b}.b-purple{background:#8b5cf6}.b-cyan{background:#06b6d4}
+  .mido-toast{position:sticky;top:8px;z-index:60;background:#450a0a;color:#fecaca;border:1px solid #ef4444;padding:9px 12px;border-radius:10px;font-size:12px;display:none;margin-bottom:10px;text-align:center}
+  .mido-files{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;padding:12px;max-height:320px;overflow:auto}
+  .mido-file-card{background:#0b101b;border:1px solid #263248;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+  .mido-file-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+</style>
+<div id="mido-splash">
+  <div class="box">
+    <div class="mido-skull">☠️</div>
+    <div style="text-align:center;font-weight:900;font-size:18px;color:#f87171;margin-top:4px">MIDO // DARK CYBER HUB</div>
+    <div style="text-align:center;font-size:11px;color:#94a3b8;margin-bottom:8px">LOADING MODULES... <span id="mido-pct">0%</span></div>
+    <div class="mido-bar"><i id="mido-bar-fill"></i></div>
+    <div id="mido-log" class="mido-log">[BOOT] Initializing dark interface...</div>
+    <div id="mido-gate" style="display:none">
+      <div style="font-size:11px;color:#cbd5e1">كود وصول شكلي (اختياري - للواجهة فقط):</div>
+      <div class="mido-code-row">
+        <input id="mido-code-in" class="mido-code-in" type="text" placeholder="اكتب MIDO أو اضغط دخول">
+        <button type="button" id="mido-splash-close" class="mido-btn b-red" style="color:#fff;border:0;width:auto;padding:0 14px">دخول</button>
+      </div>
+      <div style="font-size:10px;color:#64748b;margin-top:6px">ملاحظة: صفحات GitHub Pages عامة ولا توفر حماية تشفير حقيقية.</div>
+    </div>
+  </div>
+</div>
+<section id="mido-clean-portal" data-total="225">
+  <div class="mido-header">
+    <div><h2 style="margin:0;font-size:18px">☠️ MIDO // DARK CYBER HUB</h2><div style="font-size:12px;color:#94a3b8">كورسات وأقسام جاهزة • 147 سكربت مفهرس (بدون .bak)</div></div>
+    <div class="mido-top-actions">
+      <button type="button" class="mido-btn b-red" style="color:#fff;border:0" id="mido-solo-mode">وضع البوابة فقط</button>
+      <button type="button" class="mido-btn b-purple" style="color:#fff;border:0" id="mido-toggle-all">فتح/طي الأقسام</button>
+    </div>
+  </div>
+  <div id="mido-toast" class="mido-toast"></div>
+  <details class="mido-acc" open><summary class="mido-sum"><span class="mido-pill b-amber"></span><span>قسم الكورسات والبرمجة</span></summary><div class="mido-btns"><a class="mido-btn" href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener">كورس بايثون (Python)</a><a class="mido-btn" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener">كورس جافاسكريبت</a><a class="mido-btn" href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">تطوير الويب HTML/CSS</a><a class="mido-btn" href="https://www.w3schools.com/sql/" target="_blank" rel="noopener">قواعد البيانات SQL</a><a class="mido-btn" href="https://cs50.harvard.edu/" target="_blank" rel="noopener">CS50 برمجة شاملة</a><a class="mido-btn" href="https://www.freecodecamp.org/" target="_blank" rel="noopener">freeCodeCamp</a></div></details><details class="mido-acc"><summary class="mido-sum"><span class="mido-pill b-cyan"></span><span>برمجيات، مصطلحات وحماية الأجهزة</span></summary><div class="mido-btns"><a class="mido-btn" href="https://developer.mozilla.org/en-US/docs/Glossary" target="_blank" rel="noopener">مصطلحات البرمجة (MDN)</a><a class="mido-btn" href="https://google.github.io/styleguide/" target="_blank" rel="noopener">نصائح في البرمجة</a><a class="mido-btn" href="https://support.google.com/accounts/answer/6204874" target="_blank" rel="noopener">كيف تعرف هاتفك مخترق</a><a class="mido-btn" href="https://www.cisa.gov/news-events/news/mobile-device-security-tips" target="_blank" rel="noopener">حماية الهاتف (CISA)</a><a class="mido-btn" href="https://attack.mitre.org/matrices/enterprise/" target="_blank" rel="noopener">تحليل البرمجيات دفاعياً</a><button type="button" class="mido-btn copy-cmd" data-cmd="termux-info && python3 --version">فحص الأوامر والبيئة</button></div></details><details class="mido-acc"><summary class="mido-sum"><span class="mido-pill b-purple"></span><span>الإنترنت المظلم (توعية ومفاهيم)</span></summary><div class="mido-btns"><a class="mido-btn" href="https://www.torproject.org/" target="_blank" rel="noopener">Tor Project الرسمي</a><a class="mido-btn" href="https://tb-manual.torproject.org/" target="_blank" rel="noopener">توثيق متصفح Tor</a><a class="mido-btn" href="https://bitcoin.org/en/how-it-works" target="_blank" rel="noopener">مفاهيم البيتكوين</a><a class="mido-btn" href="https://www.eff.org/" target="_blank" rel="noopener">الفرق بين Web/Deep/Dark</a></div></details><details class="mido-acc"><summary class="mido-sum"><span class="mido-pill b-red"></span><span>تعلم الأمن السيبراني والقرصنة الأخلاقية</span></summary><div class="mido-btns"><a class="mido-btn" href="https://portswigger.net/web-security" target="_blank" rel="noopener">PortSwigger Academy</a><a class="mido-btn" href="https://tryhackme.com/" target="_blank" rel="noopener">TryHackMe</a><a class="mido-btn" href="https://www.hackthebox.com/" target="_blank" rel="noopener">Hack The Box</a><a class="mido-btn" href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener">OWASP Top 10</a><a class="mido-btn" href="https://attack.mitre.org/" target="_blank" rel="noopener">MITRE ATT&CK</a><a class="mido-btn" href="https://hackerone.com/hacktivity" target="_blank" rel="noopener">HackerOne Hacktivity</a></div></details><details class="mido-acc"><summary class="mido-sum"><span class="mido-pill b-purple"></span><span>كالي لينكس وTermux (دفاعي)</span></summary><div class="mido-btns"><button type="button" class="mido-btn copy-cmd" data-cmd="pkg install -y proot-distro">تثبيت proot-distro</button><button type="button" class="mido-btn copy-cmd" data-cmd="proot-distro install kali">تثبيت Kali</button><button type="button" class="mido-btn copy-cmd" data-cmd="proot-distro login kali">الدخول إلى Kali</button><a class="mido-btn" href="https://www.kali.org/docs/" target="_blank" rel="noopener">Kali Docs</a><a class="mido-btn" href="https://www.kali.org/tools/" target="_blank" rel="noopener">Kali Tools</a><a class="mido-btn" href="https://wiki.termux.com/" target="_blank" rel="noopener">Termux Wiki</a></div></details><details class="mido-acc"><summary class="mido-sum"><span class="mido-pill b-cyan"></span><span>الشبكات والحماية</span></summary><div class="mido-btns"><button type="button" class="mido-btn copy-cmd" data-cmd="ip addr && ping -c 3 1.1.1.1">عرض IP والاتصال</button><button type="button" class="mido-btn copy-cmd" data-cmd="ss -tulnp || netstat -tulnp">فحص المنافذ المحلية</button><a class="mido-btn" href="https://developers.cloudflare.com/1.1.1.1/" target="_blank" rel="noopener">شرح DNS و1.1.1.1</a><a class="mido-btn" href="https://cryptography.io/" target="_blank" rel="noopener">أساسيات التشفير</a><a class="mido-btn" href="https://www.virustotal.com/" target="_blank" rel="noopener">فحص روابط وملفات</a></div></details><details class="mido-acc"><summary class="mido-sum"><span class="mido-pill b-green"></span><span>صنع التطبيقات والمنصات</span></summary><div class="mido-btns"><a class="mido-btn" href="https://developer.android.com/kotlin" target="_blank" rel="noopener">Android Kotlin</a><a class="mido-btn" href="https://docs.flutter.dev/" target="_blank" rel="noopener">Flutter</a><a class="mido-btn" href="https://reactnative.dev/docs/getting-started" target="_blank" rel="noopener">React Native</a><a class="mido-btn" href="https://web.dev/progressive-web-apps/" target="_blank" rel="noopener">PWA Apps</a><button type="button" class="mido-btn copy-cmd" data-cmd="python3 -m http.server 8080">سيرفر محلي 8080</button><button type="button" class="mido-btn copy-cmd" data-cmd="python3 --version && pip list">فحص حزم Python</button></div></details><details class="mido-acc"><summary class="mido-sum"><span class="mido-pill b-blue"></span><span>مواقع سريعة ومراجع البوتات</span></summary><div class="mido-btns"><a class="mido-btn" href="https://docs.github.com/pages" target="_blank" rel="noopener">GitHub Pages Docs</a><a class="mido-btn" href="https://render.com/" target="_blank" rel="noopener">استضافة Render</a><a class="mido-btn" href="https://www.php.net/manual/en/" target="_blank" rel="noopener">PHP Official Manual</a><a class="mido-btn" href="https://core.telegram.org/bots/api" target="_blank" rel="noopener">Telegram Bot API</a><a class="mido-btn" href="./imports/manifest.json">Manifest JSON</a><button type="button" class="mido-btn copy-cmd" data-cmd="pkg update -y && pkg upgrade -y">تحديث حزم Termux</button></div></details><details class="mido-acc"><summary class="mido-sum"><span class="mido-pill b-red"></span><span>حساباتك وتواصلك</span></summary><div class="mido-btns"><button type="button" class="mido-btn copy-cmd" data-cmd="01037420745">نسخ 01037420745</button><a class="mido-btn" href="https://t.me/Mido_Boss1" target="_blank" rel="noopener">تليجرام @Mido_Boss1</a><a class="mido-btn" href="https://t.me/midoyoussef11" target="_blank" rel="noopener">قناة التليجرام</a><a class="mido-btn" href="https://www.tiktok.com/@mohamed.youssef0405?_r=1&_t=ZS-9CP52i4G9lx" target="_blank" rel="noopener">تيك توك</a></div></details>
+  <details class="mido-acc"><summary class="mido-sum"><span class="mido-pill b-amber"></span><span>بحث سريع في السكربتات (اختياري)</span></summary><div style="padding:12px 12px 0"><input id="mido-q" type="search" placeholder="ابحث باسم السكربت..." style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid #334155;background:#020617;color:#fff"></div><div id="mido-files" class="mido-files"></div></details>
+  <script id="mido-useful-data" type="application/json">[{"name": "tool.py", "path": "imports/tool.py", "ext": ".py"}, {"name": "1ip.py", "path": "imports/all_bots/data/data/com.termux/files/home/1ip.py", "ext": ".py"}, {"name": "admin_plugin.py", "path": "imports/all_bots/data/data/com.termux/files/home/admin_plugin.py", "ext": ".py"}, {"name": "ai_plugin.py", "path": "imports/all_bots/data/data/com.termux/files/home/ai_plugin.py", "ext": ".py"}, {"name": "bot.py", "path": "imports/all_bots/data/data/com.termux/files/home/bot.py", "ext": ".py"}, {"name": "bot_state.json", "path": "imports/all_bots/data/data/com.termux/files/home/bot_state.json", "ext": ".json"}, {"name": "cam.html", "path": "imports/all_bots/data/data/com.termux/files/home/cam.html", "ext": ".html"}, {"name": "ip_bot.py", "path": "imports/all_bots/data/data/com.termux/files/home/ip_bot.py", "ext": ".py"}, {"name": "make_menus_part1.py", "path": "imports/all_bots/data/data/com.termux/files/home/make_menus_part1.py", "ext": ".py"}, {"name": "make_menus_part2.py", "path": "imports/all_bots/data/data/com.termux/files/home/make_menus_part2.py", "ext": ".py"}, {"name": "mobile_doctor_clean.py", "path": "imports/all_bots/data/data/com.termux/files/home/mobile_doctor_clean.py", "ext": ".py"}, {"name": "mobile_doctor_full.py", "path": "imports/all_bots/data/data/com.termux/files/home/mobile_doctor_full.py", "ext": ".py"}, {"name": "rshq_plugin.py", "path": "imports/all_bots/data/data/com.termux/files/home/rshq_plugin.py", "ext": ".py"}, {"name": "server.py", "path": "imports/all_bots/data/data/com.termux/files/home/server.py", "ext": ".py"}, {"name": "telemetry_route.py", "path": "imports/all_bots/data/data/com.termux/files/home/telemetry_route.py", "ext": ".py"}, {"name": "tool.py", "path": "imports/all_bots/data/data/com.termux/files/home/tool.py", "ext": ".py"}, {"name": "1_4970069308060206880.py", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/1_4970069308060206880.py", "ext": ".py"}, {"name": "1ip.py", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/1ip.py", "ext": ".py"}, {"name": "2_5220175492908339145.py", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/2_5220175492908339145.py", "ext": ".py"}, {"name": "4_5766946377540048020.py", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/4_5766946377540048020.py", "ext": ".py"}, {"name": "4_5954188547710784723.py", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/4_5954188547710784723.py", "ext": ".py"}, {"name": "Bot (1).py", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/Bot (1).py", "ext": ".py"}, {"name": "Bot.py", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/Bot.py", "ext": ".py"}, {"name": "DEC_بلاغات تكتوك نظام خاص (1) (1).py", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/DEC_بلاغات تكتوك نظام خاص (1) (1).py", "ext": ".py"}, {"name": "DEC_بلاغات تكتوك نظام خاص (1).py", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/DEC_بلاغات تكتوك نظام خاص (1).py", "ext": ".py"}, {"name": "FREE_بلاغات تيكتوك (1) (1).py", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/FREE_بلاغات تيكتوك (1) (1).py", "ext": ".py"}, {"name": "FREE_بلاغات تيكتوك (1).py", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/FREE_بلاغات تيكتوك (1).py", "ext": ".py"}, {"name": "Report Tiktok (1).py", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/Report Tiktok (1).py", "ext": ".py"}, {"name": "Report Tiktok.py", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/Report Tiktok.py", "ext": ".py"}, {"name": "Report tele.py", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/Report tele.py", "ext": ".py"}, {"name": "backup_script.py", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/backup_script.py", "ext": ".py"}, {"name": "bot10 (1).py", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/bot10 (1).py", "ext": ".py"}, {"name": "bot10 (2).py", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/bot10 (2).py", "ext": ".py"}, {"name": "bot10.py", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/bot10.py", "ext": ".py"}, {"name": "enc-50-Tik Tok (1).py", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/enc-50-Tik Tok (1).py", "ext": ".py"}, {"name": "exam_sheet.html", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/exam_sheet.html", "ext": ".html"}, {"name": "extracted.py", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/extracted.py", "ext": ".py"}, {"name": "subscribers.py", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/subscribers.py", "ext": ".py"}, {"name": "whatsapp (1).py", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/whatsapp (1).py", "ext": ".py"}, {"name": "whatsapp.py", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/whatsapp.py", "ext": ".py"}, {"name": "اداة صيد يوزرات تيك .py", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/اداة صيد يوزرات تيك .py", "ext": ".py"}, {"name": "اداة_فيس_بدون_تشفير_جديده_بتلي_@LY_SK_M4.py", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/اداة_فيس_بدون_تشفير_جديده_بتلي_@LY_SK_M4.py", "ext": ".py"}, {"name": "مجموعه ادوات فيس باداه وحدة.py", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/مجموعه ادوات فيس باداه وحدة.py", "ext": ".py"}, {"name": "مشتركين المشاكس.py", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/مشتركين المشاكس.py", "ext": ".py"}, {"name": "andro.py", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/Andro-Bom/andro.py", "ext": ".py"}, {"name": "extracted.py", "path": "imports/all_bots/data/data/com.termux/files/home/downloads/check_out/extracted.py", "ext": ".py"}, {"name": "__init__.py", "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/__init__.py", "ext": ".py"}, {"name": "__main__.py", "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/__main__.py", "ext": ".py"}, {"name": "cli.py", "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/cli.py", "ext": ".py"}, {"name": "__init__.py", "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/core/__init__.py", "ext": ".py"}, {"name": "console.py", "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/core/console.py", "ext": ".py"}, {"name": "device.py", "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/core/device.py", "ext": ".py"}, {"name": "activity.py", "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/modules/activity.py", "ext": ".py"}, {"name": "battery.py", "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/modules/battery.py", "ext": ".py"}, {"name": "download.py", "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/modules/download.py", "ext": ".py"}, {"name": "keyboard.py", "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/modules/keyboard.py", "ext": ".py"}, {"name": "list.py", "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/modules/list.py", "ext": ".py"}, {"name": "network.py", "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/modules/network.py", "ext": ".py"}, {"name": "openurl.py", "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/modules/openurl.py", "ext": ".py"}, {"name": "press.py", "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/modules/press.py", "ext": ".py"}, {"name": "screenshot.py", "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/modules/screenshot.py", "ext": ".py"}, {"name": "shell.py", "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/modules/shell.py", "ext": ".py"}, {"name": "sleep.py", "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/modules/sleep.py", "ext": ".py"}, {"name": "upload.py", "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/modules/upload.py", "ext": ".py"}, {"name": "wifi.py", "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/modules/wifi.py", "ext": ".py"}, {"name": "__init__.py", "path": "imports/all_bots/data/data/com.termux/files/home/ghost/build/lib/ghost/__init__.py", "ext": ".py"}, {"name": "__main__.py", "path": "imports/all_bots/data/data/com.termux/files/home/ghost/build/lib/ghost/__main__.py", "ext": ".py"}, {"name": "cli.py", "path": "imports/all_bots/data/data/com.termux/files/home/ghost/build/lib/ghost/cli.py", "ext": ".py"}, {"name": "Index.py", "path": "imports/all_bots/data/data/com.termux/files/home/WIFI-HACKING/Index.py", "ext": ".py"}, {"name": "WIFI.py", "path": "imports/all_bots/data/data/com.termux/files/home/WIFI-HACKING/WIFI.py", "ext": ".py"}, {"name": "بوت اختراق توتير.py", "path": "imports/all_bots/data/data/com.termux/files/home/bots_pack/بوت اختراق توتير.py", "ext": ".py"}, {"name": "بوت اختصار روابط.py", "path": "imports/all_bots/data/data/com.termux/files/home/bots_pack/بوت اختصار روابط.py", "ext": ".py"}, {"name": "بوت ترجمه.py", "path": "imports/all_bots/data/data/com.termux/files/home/bots_pack/بوت ترجمه.py", "ext": ".py"}, {"name": "بوت فحص فيزات.py", "path": "imports/all_bots/data/data/com.termux/files/home/bots_pack/بوت فحص فيزات.py", "ext": ".py"}, {"name": "Nizam.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE/js/Nizam.js", "ext": ".js"}, {"name": "script.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE/js/script.js", "ext": ".js"}, {"name": "showHide.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE/js/showHide.js", "ext": ".js"}, {"name": "selow.html", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE2/fonts/selow.html", "ext": ".html"}, {"name": "gift-zone.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE2/index_files/gift-zone.js", "ext": ".js"}, {"name": "alert-zone.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE2/js-zone/alert-zone.js", "ext": ".js"}, {"name": "eruda.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE2/js-zone/eruda.js", "ext": ".js"}, {"name": "ionicons.esm.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE2/js-zone/ionicons.esm.js", "ext": ".js"}, {"name": "ionicons.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE2/js-zone/ionicons.js", "ext": ".js"}, {"name": "jquery.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE2/js-zone/jquery.js", "ext": ".js"}, {"name": "main-zone.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE2/js-zone/main-zone.js", "ext": ".js"}, {"name": "showHide.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE2/js-zone/showHide.js", "ext": ".js"}, {"name": "slider.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE2/js-zone/slider.js", "ext": ".js"}, {"name": "snow.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE2/js-zone/snow.js", "ext": ".js"}, {"name": "swipper.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE2/js-zone/swipper.js", "ext": ".js"}, {"name": "v84a3a4012de94ce1a686ba8c167c359c1696973893317.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE2/js-zone/v84a3a4012de94ce1a686ba8c167c359c1696973893317.js", "ext": ".js"}, {"name": "zero-zone.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE2/js-zone/zero-zone.js", "ext": ".js"}, {"name": "click.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/GLACIER(PUBG)/js/click.js", "ext": ".js"}, {"name": "popup.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/GLACIER(PUBG)/js/popup.js", "ext": ".js"}, {"name": "tab.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/GLACIER(PUBG)/js/tab.js", "ext": ".js"}, {"name": "timer.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/GLACIER(PUBG)/js/timer.js", "ext": ".js"}, {"name": "gift-zone.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/SPIN/index_files/gift-zone.js", "ext": ".js"}, {"name": "alert-zone.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/SPIN/js-zone/alert-zone.js", "ext": ".js"}, {"name": "jquery.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/SPIN/js-zone/jquery.js", "ext": ".js"}, {"name": "main-zone.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/SPIN/js-zone/main-zone.js", "ext": ".js"}, {"name": "selowx.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/SPIN/js-zone/selowx.js", "ext": ".js"}, {"name": "showHide.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/SPIN/js-zone/showHide.js", "ext": ".js"}, {"name": "slider.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/SPIN/js-zone/slider.js", "ext": ".js"}, {"name": "zero-zone.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/SPIN/js-zone/zero-zone.js", "ext": ".js"}, {"name": "script.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/discord/script.js", "ext": ".js"}, {"name": "script.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/facebook/script.js", "ext": ".js"}, {"name": "ConvergedLoginPaginatedStrings.EN.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/microsoft/ConvergedLoginPaginatedStrings.EN.js", "ext": ".js"}, {"name": "ConvergedLoginPaginatedStrings.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/microsoft/ConvergedLoginPaginatedStrings.js", "ext": ".js"}, {"name": "ConvergedLogin_PCore.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/microsoft/ConvergedLogin_PCore.js", "ext": ".js"}, {"name": "boot.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/microsoft/boot.js", "ext": ".js"}, {"name": "boot_002.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/microsoft/boot_002.js", "ext": ".js"}, {"name": "boot_003.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/microsoft/boot_003.js", "ext": ".js"}, {"name": "boot_004.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/microsoft/boot_004.js", "ext": ".js"}, {"name": "prefetch.html", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/microsoft/prefetch.html", "ext": ".html"}, {"name": "none.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/netflix/none.js", "ext": ".js"}, {"name": "none_002.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/netflix/none_002.js", "ext": ".js"}, {"name": "sdk.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/netflix/sdk.js", "ext": ".js"}, {"name": "xaOI6zd9HW9.html", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/netflix/xaOI6zd9HW9.html", "ext": ".html"}, {"name": "jquery.min.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/tiktok/jquery.min.js", "ext": ".js"}, {"name": "jscript.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/tiktok/jscript.js", "ext": ".js"}, {"name": "script.js", "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/tset/facebook/script.js", "ext": ".js"}, {"name": "1ip.py", "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/1ip.py", "ext": ".py"}, {"name": "Bot (1).py", "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/Bot (1).py", "ext": ".py"}, {"name": "Bot.py", "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/Bot.py", "ext": ".py"}, {"name": "DEC_بلاغات تكتوك نظام خاص (1) (1).py", "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/DEC_بلاغات تكتوك نظام خاص (1) (1).py", "ext": ".py"}, {"name": "DEC_بلاغات تكتوك نظام خاص (1).py", "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/DEC_بلاغات تكتوك نظام خاص (1).py", "ext": ".py"}, {"name": "FREE_بلاغات تيكتوك (1) (1).py", "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/FREE_بلاغات تيكتوك (1) (1).py", "ext": ".py"}, {"name": "FREE_بلاغات تيكتوك (1).py", "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/FREE_بلاغات تيكتوك (1).py", "ext": ".py"}, {"name": "Report Tiktok (1).py", "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/Report Tiktok (1).py", "ext": ".py"}, {"name": "Report Tiktok.py", "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/Report Tiktok.py", "ext": ".py"}, {"name": "Report tele.py", "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/Report tele.py", "ext": ".py"}, {"name": "bot10 (1).py", "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/bot10 (1).py", "ext": ".py"}, {"name": "bot10 (2).py", "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/bot10 (2).py", "ext": ".py"}, {"name": "bot10.py", "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/bot10.py", "ext": ".py"}, {"name": "enc-50-Tik Tok (1).py", "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/enc-50-Tik Tok (1).py", "ext": ".py"}, {"name": "whatsapp (1).py", "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/whatsapp (1).py", "ext": ".py"}, {"name": "whatsapp.py", "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/whatsapp.py", "ext": ".py"}, {"name": "اداة صيد يوزرات تيك .py", "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/اداة صيد يوزرات تيك .py", "ext": ".py"}, {"name": "اداة_فيس_بدون_تشفير_جديده_بتلي_@LY_SK_M4.py", "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/اداة_فيس_بدون_تشفير_جديده_بتلي_@LY_SK_M4.py", "ext": ".py"}, {"name": "مشتركين المشاكس.py", "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/مشتركين المشاكس.py", "ext": ".py"}, {"name": "موقع_القياده_ابن_الفيوم_999_سحب_معلومات_1.html", "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/موقع_القياده_ابن_الفيوم_999_سحب_معلومات_1.html", "ext": ".html"}, {"name": "bot.py", "path": "imports/all_bots/data/data/com.termux/files/home/bots/clean_bot/bot.py", "ext": ".py"}, {"name": "bot.py", "path": "imports/all_bots/data/data/com.termux/files/home/my_bot/bot.py", "ext": ".py"}, {"name": "index.html", "path": "imports/all_bots/data/data/com.termux/files/home/mido-hub/index.html", "ext": ".html"}, {"name": "run_alert.py", "path": "imports/all_bots/data/data/com.termux/files/home/mido-hub/run_alert.py", "ext": ".py"}, {"name": "sw.js", "path": "imports/all_bots/data/data/com.termux/files/home/mido-hub/sw.js", "ext": ".js"}, {"name": "alerts.py", "path": "imports/all_bots/data/data/com.termux/files/home/mido-hub/core/alerts.py", "ext": ".py"}, {"name": "monitor.py", "path": "imports/all_bots/data/data/com.termux/files/home/mido-hub/core/monitor.py", "ext": ".py"}]</script>
+  <script>
+    (function(){
+      const sp = document.getElementById('mido-splash');
+      const fill = document.getElementById('mido-bar-fill');
+      const pct = document.getElementById('mido-pct');
+      const log = document.getElementById('mido-log');
+      const gate = document.getElementById('mido-gate');
+      const lines = [
+        '[OK] Mounting Termux / Kali deck...',
+        '[OK] Indexing safe cyber & dev labs...',
+        '[WARN] Public Pages gate ready.'
+      ];
+      let p = 0;
+      const timer = setInterval(() => {
+        p = Math.min(100, p + 20);
+        if (fill) fill.style.width = p + '%';
+        if (pct) pct.textContent = p + '%';
+        if (log && lines[Math.floor((p-1)/34)]) {
+          const line = lines[Math.floor((p-1)/34)];
+          if (!log.textContent.includes(line)) log.textContent += '\n' + line;
+        }
+        if (p >= 100) {
+          clearInterval(timer);
+          if (gate) gate.style.display = 'block';
+        }
+      }, 260);
+      const closeSp = () => { if (!sp) return; sp.style.opacity='0'; setTimeout(()=>sp.remove(),320); };
+      document.getElementById('mido-splash-close')?.addEventListener('click', closeSp);
+      document.getElementById('mido-code-in')?.addEventListener('keydown', e => { if (e.key === 'Enter') closeSp(); });
+
+      const toast = document.getElementById('mido-toast');
+      const copy = (t, label) => {
+        const done = () => {
+          toast.textContent = 'تم نسخ: ' + label;
+          toast.style.display = 'block';
+          clearTimeout(toast._t);
+          toast._t = setTimeout(() => toast.style.display = 'none', 2000);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done).catch(done);
+        else done();
+      };
+      document.querySelectorAll('.copy-cmd').forEach(b => b.addEventListener('click', () => copy(b.dataset.cmd, b.textContent.trim())));
+
+      const portalEl = document.getElementById('mido-clean-portal');
+      let solo = true;
+      const applySolo = () => {
+        Array.from(document.body.children).forEach(el => {
+          if (el !== portalEl && el !== sp && !['SCRIPT','STYLE'].includes(el.tagName)) {
+            el.style.display = solo ? 'none' : '';
+          }
+        });
+      };
+      applySolo();
+      document.getElementById('mido-solo-mode')?.addEventListener('click', () => { solo = !solo; applySolo(); });
+
+      let expanded = false;
+      document.getElementById('mido-toggle-all')?.addEventListener('click', () => {
+        expanded = !expanded;
+        document.querySelectorAll('#mido-clean-portal details.mido-acc').forEach(d => d.open = expanded);
+      });
+
+      const items = JSON.parse(document.getElementById('mido-useful-data').textContent || '[]');
+      const box = document.getElementById('mido-files');
+      const q = document.getElementById('mido-q');
+      const draw = () => {
+        const k = (q.value || '').trim().toLowerCase();
+        const list = k ? items.filter(i => (i.name + i.path).toLowerCase().includes(k)) : items;
+        box.innerHTML = list.map(i => {
+          const cmd = i.ext === '.py' ? 'python3 ~/mido-hub/' + i.path : 'ls -la ~/mido-hub/' + i.path;
+          return '<div class="mido-file-card"><div style="font-weight:700;font-size:12px;word-break:break-all">' + i.name + '</div><div class="mido-file-btns"><a class="mido-btn b-blue" style="color:#fff;border:0" href="./' + i.path + '">فتح</a><button type="button" class="mido-btn b-green" style="color:#052e16;border:0" data-c="' + cmd + '">أمر</button></div></div>';
+        }).join('') || '<div style="opacity:.7">لا توجد ملفات مطابقة</div>';
+        box.querySelectorAll('button[data-c]').forEach(btn => btn.addEventListener('click', () => copy(btn.dataset.c, 'أمر الملف')));
+      };
+      q?.addEventListener('input', draw);
+      draw();
+    })();
+  </script>
+</section>
+<!-- AUTO_IMPORTS_END -->
+</body>
+</html>

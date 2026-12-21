@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mido_Boss1 Hub | مركز التحكم</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#38bdf8" />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131b2e;
+      --card2: #19243d;
+      --accent: #38bdf8;
+      --accent2: #6366f1;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 40px;
+      display: flex;
+      justify-content: center;
+    }
+    .app { width: 100%; max-width: 820px; }
+    .header {
+      background: rgba(19, 27, 46, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 20px;
+      padding: 22px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .header h1 {
+      font-size: 1.65rem;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .header p { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 11px 8px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      color: #fff;
+      border-color: transparent;
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .card h3 { color: var(--accent); margin-bottom: 8px; font-size: 1.05rem; }
+    .card p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 12px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: none;
+      cursor: pointer;
+      margin: 4px 4px 0 0;
+    }
+    .btn-primary { background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #fff; }
+    .btn-ghost { background: var(--card2); color: var(--text); border: 1px solid var(--border); }
+    pre {
+      background: #070b14;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      color: #e2e8f0;
+      font-size: 0.82rem;
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+      margin-top: 8px;
+    }
+    .file-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .file-row:last-child { border-bottom: none; }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #38bdf8;
+      border: 1px solid #38bdf8;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div>
+        <h1>Mido_Boss1 Hub</h1>
+        <p>بوتات • كورسات • ملفات المشروع • أوامر Termux</p>
+      </div>
+      <button class="btn btn-ghost" onclick="copyText(location.href, 'تم نسخ رابط التطبيق')">نسخ الرابط</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="openTab('home', this)">الرئيسية</button>
+      <button class="tab-btn" onclick="openTab('courses', this)">الكورسات</button>
+      <button class="tab-btn" onclick="openTab('files', this)">الملفات</button>
+      <button class="tab-btn" onclick="openTab('cmds', this)">الأوامر</button>
+    </div>
+
+    <section id="home" class="panel active">
+      <div class="grid">
+        <div class="card">
+          <h3>🤖 بوت الخدمات</h3>
+          <p>الوصول المباشر إلى بوت تليجرام لإدارة الاستفسارات والقوائم.</p>
+          <a class="btn btn-primary" href="https://t.me/roks_hub_2026_bot" target="_blank">فتح البوت</a>
+        </div>
+        <div class="card">
+          <h3>📦 مستودع GitHub</h3>
+          <p>استعراض الكود، الفروع، وإصدارات المشروع مباشرة.</p>
+          <a class="btn btn-primary" href="https://github.com/midoyoussef119-ai/mido-hub" target="_blank">فتح الريبو</a>
+          <a class="btn btn-ghost" href="https://github.com/midoyoussef119-ai/mido-hub/releases" target="_blank">الإصدارات</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="courses" class="panel">
+      <div class="grid">
+        <div class="card">
+          <h3>🐍 Python</h3>
+          <p>أساسيات المتغيرات، الدوال، وبناء السكربتات والأتمتة.</p>
+          <button class="btn btn-ghost" onclick="copyText('def greet(name):\n    return f\"Hello {name}\"', 'تم نسخ كود Python')">نسخ مثال</button>
+        </div>
+        <div class="card">
+          <h3>⚡ JavaScript</h3>
+          <p>التحكم في العناصر، الأحداث، والربط مع واجهات الويب.</p>
+          <button class="btn btn-ghost" onclick="copyText('const hub = { owner: \"Mido_Boss1\", ready: true };', 'تم نسخ كود JS')">نسخ مثال</button>
+        </div>
+        <div class="card">
+          <h3>🌐 HTML & CSS</h3>
+          <p>بناء الصفحات المتجاوبة، البطاقات، وتطبيقات الويب PWA.</p>
+          <button class="btn btn-ghost" onclick="copyText('<button class=\"btn\">ابدأ الآن</button>', 'تم نسخ كود HTML')">نسخ مثال</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="files" class="panel">
+      <div class="card">
+        <h3>📁 ملفات المشروع على GitHub</h3>
+        <div class="file-row">
+          <span>index.html — الواجهة الرئيسية والتبويبات</span>
+          <a class="btn btn-ghost" href="https://github.com/midoyoussef119-ai/mido-hub/blob/main/index.html" target="_blank">عرض</a>
+        </div>
+        <div class="file-row">
+          <span>manifest.json — إعدادات تثبيت التطبيق</span>
+          <a class="btn btn-ghost" href="https://github.com/midoyoussef119-ai/mido-hub/blob/main/manifest.json" target="_blank">عرض</a>
+        </div>
+        <div class="file-row">
+          <span>sw.js — الكاش والتحديث التلقائي</span>
+          <a class="btn btn-ghost" href="https://github.com/midoyoussef119-ai/mido-hub/blob/main/sw.js" target="_blank">عرض</a>
+        </div>
+        <div class="file-row">
+          <span>نسخة ZIP كاملة للمشروع</span>
+          <a class="btn btn-primary" href="https://github.com/midoyoussef119-ai/mido-hub/archive/refs/heads/main.zip">تحميل ZIP</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="cmds" class="panel">
+      <div class="card">
+        <h3>💻 أوامر سريعة لـ Termux</h3>
+        <p>فحص حالة البناء على GitHub Pages:</p>
+        <pre id="cmd1">gh api repos/midoyoussef119-ai/mido-hub/pages/builds --jq '.[0].status'</pre>
+        <button class="btn btn-ghost" onclick="copyFromId('cmd1')">نسخ الأمر</button>
+
+        <p style="margin-top:14px;">رفع أي تعديل جديد على الموقع:</p>
+        <pre id="cmd2">cd ~/mido-hub && git add . && git commit -m "Update hub" && git push</pre>
+        <button class="btn btn-ghost" onclick="copyFromId('cmd2')">نسخ الأمر</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast">تم النسخ</div>
+
+  <script>
+    function openTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 1800);
+    }
+    function copyText(text, msg) {
+      navigator.clipboard?.writeText(text);
+      showToast(msg || 'تم النسخ');
+    }
+    function copyFromId(id) {
+      const el = document.getElementById(id);
+      copyText(el.textContent.trim(), 'تم نسخ الأمر');
+    }
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+  </script>
+
+<!-- AUTO_IMPORTS_START -->
+<section id="auto-imports-box" style="margin:16px;padding:12px;border:1px solid #444;border-radius:10px">
+  <h3>ملفات البوتات المجمعة (Imports)</h3>
+  <div id="auto-imports-list">جاري التحميل...</div>
+  <script>
+    fetch('./imports/manifest.json').then(r=>r.json()).then(d=>{
+      const el = document.getElementById('auto-imports-list');
+      el.innerHTML = 'العدد: ' + d.count + '<ul>' + d.items.slice(0,200).map(i=>`<li><a href="./${i.path}">${i.name}</a></li>`).join('') + '</ul>';
+    }).catch(()=>{});
+  </script>
+</section>
+<!-- AUTO_IMPORTS_END -->
+</body>
+</html>

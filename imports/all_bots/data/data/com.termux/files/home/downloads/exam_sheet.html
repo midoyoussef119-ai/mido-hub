@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>مراجعة البرمجة - مسابقة يوم الأحد</title>
+<style>
+  body { font-family: Arial, sans-serif; line-height: 1.7; padding: 25px; color: #222; background: #fff; }
+  h1 { text-align: center; color: #1a56db; border-bottom: 2px solid #1a56db; padding-bottom: 10px; }
+  h2 { color: #1e429f; margin-top: 25px; border-right: 4px solid #1a56db; padding-right: 10px; }
+  .card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 15px; margin: 12px 0; page-break-inside: avoid; }
+  .q { font-weight: bold; color: #0f172a; }
+  .a { color: #047857; margin-top: 5px; }
+  code { background: #e2e8f0; padding: 2px 6px; border-radius: 4px; direction: ltr; display: inline-block; }
+</style>
+</head>
+<body>
+  <h1>مراجعة البرمجة (مستويات عليا + إجابات)</h1>
+
+  <h2>أولاً: تتبع الأكواد والمنطق</h2>
+  <div class="card">
+    <div class="q">1. [Python] ما ناتج: <code>a=[1,2,3]; b=a; b+=[4]; a=a+[5]; print(a,b)</code>؟</div>
+    <div class="a">الإجابة: <code>[1, 2, 3, 4, 5]</code> و <code>[1, 2, 3, 4]</code> (لأن <code>+=</code> تعدل في المكان، بينما <code>+</code> تنشئ قائمة جديدة).</div>
+  </div>
+  <div class="card">
+    <div class="q">2. [JavaScript] ما ناتج <code>push(() =&gt; i)</code> داخل <code>for (var i=0; i&lt;3; i++)</code>؟</div>
+    <div class="a">الإجابة: <code>[3, 3, 3]</code> (لأن <code>var</code> نطاقها دالة/عام، الحل استخدام <code>let</code>).</div>
+  </div>
+  <div class="card">
+    <div class="q">3. [منطق] ما قيمة <code>(A or B and False)</code>؟</div>
+    <div class="a">الإجابة: تساوي <code>A</code> لأن <code>and</code> لها أولوية قبل <code>or</code>.</div>
+  </div>
+
+  <h2>ثانياً: مفاهيم متقدمة وخوارزميات</h2>
+  <div class="card">
+    <div class="q">4. ما التعقيد الزمني لحلقة خارجية حتى n وداخلية تضاعف j *= 2 حتى n؟</div>
+    <div class="a">الإجابة: <code>O(n log n)</code></div>
+  </div>
+  <div class="card">
+    <div class="q">5. لماذا قد يعطي <code>counter += 1</code> بين خيطين نتيجة أقل من المتوقع؟</div>
+    <div class="a">الإجابة: لأنها ليست ذرية (قراءة + جمع + كتابة) فتحدث حالة سباق (Race Condition). الحل: <code>Lock</code> أو <code>Atomic</code>.</div>
+  </div>
+  <div class="card">
+    <div class="q">6. متى تتفوق شجرة متوازنة على Hash Table؟</div>
+    <div class="a">الإجابة: عند الحاجة لاستعلامات مرتبة (Range Queries) أو ضمان أسوأ حالة <code>O(log n)</code>.</div>
+  </div>
+  <div class="card">
+    <div class="q">7. لماذا <code>0.1 + 0.2 == 0.3</code> غالباً False؟</div>
+    <div class="a">الإجابة: بسبب دقة تمثيل الأعداد العشرية الثنائي <code>IEEE 754</code>.</div>
+  </div>
+  <div class="card">
+    <div class="q">8. لماذا لا يكفي HTTPS وحده لمنع هجوم CSRF؟</div>
+    <div class="a">الإجابة: لأن المتصفح يرفق الكوكيز تلقائياً مع الطلبات؛ نحتاج <code>SameSite</code> أو <code>CSRF Tokens</code>.</div>
+  </div>
+</body>
+</html>

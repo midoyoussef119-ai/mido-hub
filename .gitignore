@@ -1,0 +1,5 @@
+.env
+*.bak
+*.npy
+storage/
+__pycache__/
