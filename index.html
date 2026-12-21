@@ -258,27 +258,36 @@
 
 
 
+
 <!-- AUTO_IMPORTS_START -->
 <style id="mido-hub-clean-css">
-  html,body{max-width:100%!important;overflow-x:hidden!important;min-height:100vh;background:#040509!important}
+  html,body{max-width:100%!important;overflow-x:hidden!important;min-height:100vh;background:#030407!important}
   body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
     background:
-      radial-gradient(circle at 50% 12%,rgba(220,38,38,.36),transparent 48%),
-      radial-gradient(circle at 15% 85%,rgba(127,29,29,.42),transparent 52%),
-      linear-gradient(180deg,#05060b 0%,#120509 55%,#040509 100%);
-    animation:midoPulse 5s ease-in-out infinite alternate}
-  @keyframes midoPulse{0%{filter:brightness(.92) contrast(1.05)}100%{filter:brightness(1.12) contrast(1.18)}}
-  #mido-splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
-    background:radial-gradient(circle at center,rgba(153,27,27,.55) 0%,#030407 72%);color:#fff;font-family:system-ui,-apple-system,sans-serif;transition:opacity .35s ease}
-  #mido-splash .box{text-align:center;padding:26px;border:1px solid rgba(239,68,68,.75);border-radius:18px;
-    background:rgba(9,11,18,.94);max-width:340px;box-shadow:0 0 45px rgba(220,38,38,.45)}
+      repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),
+      radial-gradient(circle at 50% 8%,rgba(220,38,38,.42),transparent 46%),
+      radial-gradient(circle at 85% 90%,rgba(127,29,29,.45),transparent 52%),
+      linear-gradient(180deg,#040509 0%,#160409 55%,#030407 100%);
+    animation:midoGlitchBg 4s steps(2,end) infinite}
+  @keyframes midoGlitchBg{0%{filter:hue-rotate(0deg) contrast(1.08)}50%{filter:hue-rotate(-8deg) contrast(1.2)}100%{filter:hue-rotate(0deg) contrast(1.08)}}
+  #mido-splash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;
+    background:radial-gradient(circle at center,rgba(127,29,29,.65) 0%,#020305 74%);color:#f8fafc;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;transition:opacity .35s ease}
+  #mido-splash .box{width:100%;max-width:360px;padding:22px;border:1px solid rgba(239,68,68,.85);border-radius:16px;
+    background:rgba(6,8,14,.96);box-shadow:0 0 55px rgba(220,38,38,.55);text-align:right;direction:rtl}
+  .mido-skull{font-size:34px;text-align:center;filter:drop-shadow(0 0 12px rgba(239,68,68,.9));animation:midoShake 1.6s infinite}
+  @keyframes midoShake{0%,92%,100%{transform:translateX(0)}94%{transform:translateX(-3px)}96%{transform:translateX(3px)}}
+  .mido-bar{width:100%;height:10px;border-radius:999px;background:#111827;border:1px solid #450a0a;overflow:hidden;margin:10px 0}
+  .mido-bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#991b1b,#ef4444,#f87171);transition:width .25s ease}
+  .mido-log{font-size:11px;color:#fca5a5;min-height:48px;line-height:1.5;background:#090b12;border:1px solid #271016;border-radius:10px;padding:8px;margin-bottom:10px}
+  .mido-code-row{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px}
+  .mido-code-in{background:#090b12;border:1px solid #7f1d1d;color:#fecaca;border-radius:10px;padding:9px 10px;font-size:12px}
   #mido-clean-portal{position:relative;z-index:50;width:100%;max-width:980px;margin:14px auto;padding:14px;box-sizing:border-box;
-    border-radius:18px;background:rgba(10,14,24,.92);border:1px solid rgba(239,68,68,.35);color:#f8fafc;
-    font-family:system-ui,-apple-system,sans-serif;direction:rtl;box-shadow:0 12px 40px rgba(0,0,0,.65)}
+    border-radius:18px;background:rgba(9,12,20,.94);border:1px solid rgba(239,68,68,.45);color:#f8fafc;
+    font-family:system-ui,-apple-system,sans-serif;direction:rtl;box-shadow:0 14px 45px rgba(0,0,0,.75)}
   .mido-header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
   .mido-top-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
-  .mido-acc{background:rgba(17,24,39,.94);border:1px solid #263248;border-radius:14px;margin-bottom:10px;overflow:hidden}
-  .mido-sum{list-style:none;cursor:pointer;padding:13px 14px;font-weight:800;font-size:14px;display:flex;align-items:center;gap:10px;background:#16101c}
+  .mido-acc{background:rgba(15,20,33,.95);border:1px solid #263248;border-radius:14px;margin-bottom:10px;overflow:hidden}
+  .mido-sum{list-style:none;cursor:pointer;padding:13px 14px;font-weight:800;font-size:14px;display:flex;align-items:center;gap:10px;background:#190d16}
   .mido-sum::-webkit-details-marker{display:none}
   .mido-pill{width:10px;height:20px;border-radius:6px;flex:0 0 10px}
   .mido-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px}
@@ -294,15 +303,24 @@
 </style>
 <div id="mido-splash">
   <div class="box">
-    <div style="font-size:11px;letter-spacing:3px;color:#f87171;font-weight:900">NIGHTMARE HUB</div>
-    <h3 style="margin:8px 0 6px;font-size:21px">MIDO HUB v1.2.1</h3>
-    <p style="margin:0 0 14px;font-size:13px;color:#cbd5e1">كورسات • أنظمة • أدوات فحص ومواقع سريعة</p>
-    <button type="button" id="mido-splash-close" class="mido-btn b-red" style="color:#fff;border:0">دخول</button>
+    <div class="mido-skull">☠️</div>
+    <div style="text-align:center;font-weight:900;font-size:18px;color:#f87171;margin-top:4px">MIDO // DARK CYBER HUB</div>
+    <div style="text-align:center;font-size:11px;color:#94a3b8;margin-bottom:8px">LOADING MODULES... <span id="mido-pct">0%</span></div>
+    <div class="mido-bar"><i id="mido-bar-fill"></i></div>
+    <div id="mido-log" class="mido-log">[BOOT] Initializing dark interface...</div>
+    <div id="mido-gate" style="display:none">
+      <div style="font-size:11px;color:#cbd5e1">كود وصول شكلي (اختياري - للواجهة فقط):</div>
+      <div class="mido-code-row">
+        <input id="mido-code-in" class="mido-code-in" type="text" placeholder="اكتب MIDO أو اضغط دخول">
+        <button type="button" id="mido-splash-close" class="mido-btn b-red" style="color:#fff;border:0;width:auto;padding:0 14px">دخول</button>
+      </div>
+      <div style="font-size:10px;color:#64748b;margin-top:6px">ملاحظة: صفحات GitHub Pages عامة ولا توفر حماية تشفير حقيقية.</div>
+    </div>
   </div>
 </div>
 <section id="mido-clean-portal" data-total="225">
   <div class="mido-header">
-    <div><h2 style="margin:0;font-size:18px">Mido Hub</h2><div style="font-size:12px;color:#94a3b8">كورسات وأقسام جاهزة • 147 سكربت مفهرس (بدون .bak)</div></div>
+    <div><h2 style="margin:0;font-size:18px">☠️ MIDO // DARK CYBER HUB</h2><div style="font-size:12px;color:#94a3b8">كورسات وأقسام جاهزة • 147 سكربت مفهرس (بدون .bak)</div></div>
     <div class="mido-top-actions">
       <button type="button" class="mido-btn b-red" style="color:#fff;border:0" id="mido-solo-mode">وضع البوابة فقط</button>
       <button type="button" class="mido-btn b-purple" style="color:#fff;border:0" id="mido-toggle-all">فتح/طي الأقسام</button>
@@ -315,9 +333,32 @@
   <script>
     (function(){
       const sp = document.getElementById('mido-splash');
+      const fill = document.getElementById('mido-bar-fill');
+      const pct = document.getElementById('mido-pct');
+      const log = document.getElementById('mido-log');
+      const gate = document.getElementById('mido-gate');
+      const lines = [
+        '[OK] Mounting Termux / Kali deck...',
+        '[OK] Indexing safe cyber & dev labs...',
+        '[WARN] Public Pages gate ready.'
+      ];
+      let p = 0;
+      const timer = setInterval(() => {
+        p = Math.min(100, p + 20);
+        if (fill) fill.style.width = p + '%';
+        if (pct) pct.textContent = p + '%';
+        if (log && lines[Math.floor((p-1)/34)]) {
+          const line = lines[Math.floor((p-1)/34)];
+          if (!log.textContent.includes(line)) log.textContent += '\n' + line;
+        }
+        if (p >= 100) {
+          clearInterval(timer);
+          if (gate) gate.style.display = 'block';
+        }
+      }, 260);
       const closeSp = () => { if (!sp) return; sp.style.opacity='0'; setTimeout(()=>sp.remove(),320); };
       document.getElementById('mido-splash-close')?.addEventListener('click', closeSp);
-      setTimeout(closeSp, 1600);
+      document.getElementById('mido-code-in')?.addEventListener('keydown', e => { if (e.key === 'Enter') closeSp(); });
 
       const toast = document.getElementById('mido-toast');
       const copy = (t, label) => {
