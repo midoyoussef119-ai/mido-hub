@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mido_Boss1 | Digital Services & Automation</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131b2e;
+      --accent: #38bdf8;
+      --accent2: #6366f1;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .container { max-width: 720px; width: 100%; }
+    .hero {
+      text-align: center;
+      padding: 36px 20px;
+      background: rgba(19, 27, 46, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 2rem; margin-bottom: 10px; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    p.sub { color: var(--muted); line-height: 1.7; font-size: 1rem; margin-bottom: 22px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      margin: 6px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); opacity: 0.92; }
+    .btn-primary { background: linear-gradient(90deg, var(--accent), var(--accent2)); color: #fff; }
+    .btn-outline { border: 1px solid var(--accent); color: var(--accent); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .card h3 { color: var(--accent); margin-bottom: 8px; font-size: 1.1rem; }
+    .card p { color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 12px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="badge">متاح للتعاون والمشاريع الجديدة</div>
+      <h1>Mido_Boss1 Hub</h1>
+      <p class="sub">
+        تطوير بوتات تليجرام وواتساب، أتمتة المهام بـ Python & Node.js، وحلول تقنية متكاملة.
+      </p>
+      <a class="btn btn-primary" href="https://t.me/roks_hub_2026_bot" target="_blank">تواصل عبر البوت</a>
+      <a class="btn btn-outline" href="https://github.com" target="_blank">مشاريعي على GitHub</a>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>🤖 بوتات وأتمتة</h3>
+        <p>بناء بوتات تليجرام وواتساب احترافية للرد التلقائي، القوائم التفاعلية، وإدارة العملاء.</p>
+      </div>
+      <div class="card">
+        <h3>💻 كورسات برمجة</h3>
+        <p>شرح عملي ومبسط لأساسيات Python وJavaScript وHTML/CSS من الصفر للتطبيق.</p>
+      </div>
+      <div class="card">
+        <h3>⚡ حلول تقنية سريعة</h3>
+        <p>تنظيم سير العمل على Termux، ربط الأدوات بـ GitHub، وإدارة المشاريع بكفاءة.</p>
+      </div>
+    </div>
+
+    <footer>
+      © 2026 Mido_Boss1 — Hosted on GitHub Pages
+    </footer>
+  </div>
+</body>
+</html>
