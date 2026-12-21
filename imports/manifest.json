@@ -1,9 +1,905 @@
 {
-  "count": 1,
+  "count": 225,
   "items": [
     {
       "name": "tool.py",
       "path": "imports/tool.py"
+    },
+    {
+      "name": "1ip.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/1ip.py"
+    },
+    {
+      "name": "admin_plugin.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/admin_plugin.py"
+    },
+    {
+      "name": "ai_plugin.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/ai_plugin.py"
+    },
+    {
+      "name": "bot.log",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.log"
+    },
+    {
+      "name": "bot.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py"
+    },
+    {
+      "name": "bot.py.bak",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak"
+    },
+    {
+      "name": "bot.py.bak.1797747779",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak.1797747779"
+    },
+    {
+      "name": "bot.py.bak.1797748344",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak.1797748344"
+    },
+    {
+      "name": "bot.py.bak.builtins_re_1797748849",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak.builtins_re_1797748849"
+    },
+    {
+      "name": "bot.py.bak.clean_1797748669",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak.clean_1797748669"
+    },
+    {
+      "name": "bot.py.bak.dedup_1797749071",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak.dedup_1797749071"
+    },
+    {
+      "name": "bot.py.bak.one_msg_1797748548",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak.one_msg_1797748548"
+    },
+    {
+      "name": "bot.py.bak.pre_clean_1797748410",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak.pre_clean_1797748410"
+    },
+    {
+      "name": "bot.py.bak.syntax_1797748575",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak.syntax_1797748575"
+    },
+    {
+      "name": "bot.py.bak.u1f6e0_1797748604",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak.u1f6e0_1797748604"
+    },
+    {
+      "name": "bot.py.bak.vip.1797749860",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak.vip.1797749860"
+    },
+    {
+      "name": "bot.py.bak2",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak2"
+    },
+    {
+      "name": "bot.py.bak_18_handlers_1797758438",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_18_handlers_1797758438"
+    },
+    {
+      "name": "bot.py.bak_18_handlers_1797758489",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_18_handlers_1797758489"
+    },
+    {
+      "name": "bot.py.bak_6btns_1797762133",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_6btns_1797762133"
+    },
+    {
+      "name": "bot.py.bak_6btns_1797762165",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_6btns_1797762165"
+    },
+    {
+      "name": "bot.py.bak_843_1797759851",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_843_1797759851"
+    },
+    {
+      "name": "bot.py.bak_ai",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_ai"
+    },
+    {
+      "name": "bot.py.bak_banner_1797762067",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_banner_1797762067"
+    },
+    {
+      "name": "bot.py.bak_before_clean_start_1797756885",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_before_clean_start_1797756885"
+    },
+    {
+      "name": "bot.py.bak_before_fix490_1797759705",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_before_fix490_1797759705"
+    },
+    {
+      "name": "bot.py.bak_before_restore_1797759114",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_before_restore_1797759114"
+    },
+    {
+      "name": "bot.py.bak_before_tpl_1797756683",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_before_tpl_1797756683"
+    },
+    {
+      "name": "bot.py.bak_btn",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_btn"
+    },
+    {
+      "name": "bot.py.bak_clean_final_1797757725",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_clean_final_1797757725"
+    },
+    {
+      "name": "bot.py.bak_copy",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_copy"
+    },
+    {
+      "name": "bot.py.bak_decorate",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_decorate"
+    },
+    {
+      "name": "bot.py.bak_direct_1797757049",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_direct_1797757049"
+    },
+    {
+      "name": "bot.py.bak_direct_api_1797758190",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_direct_api_1797758190"
+    },
+    {
+      "name": "bot.py.bak_done_1797762455",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_done_1797762455"
+    },
+    {
+      "name": "bot.py.bak_end_1797757283",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_end_1797757283"
+    },
+    {
+      "name": "bot.py.bak_final",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_final"
+    },
+    {
+      "name": "bot.py.bak_final_kb",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_final_kb"
+    },
+    {
+      "name": "bot.py.bak_final_kb_1797762354",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_final_kb_1797762354"
+    },
+    {
+      "name": "bot.py.bak_final_rm_1797758860",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_final_rm_1797758860"
+    },
+    {
+      "name": "bot.py.bak_fix",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_fix"
+    },
+    {
+      "name": "bot.py.bak_fix311",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_fix311"
+    },
+    {
+      "name": "bot.py.bak_force_kb",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_force_kb"
+    },
+    {
+      "name": "bot.py.bak_force_kb_1797761881",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_force_kb_1797761881"
+    },
+    {
+      "name": "bot.py.bak_full_18_kb",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_full_18_kb"
+    },
+    {
+      "name": "bot.py.bak_hard_kb",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_hard_kb"
+    },
+    {
+      "name": "bot.py.bak_labels",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_labels"
+    },
+    {
+      "name": "bot.py.bak_menu_override_1797762245",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_menu_override_1797762245"
+    },
+    {
+      "name": "bot.py.bak_netbtn",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_netbtn"
+    },
+    {
+      "name": "bot.py.bak_no_menu_msg_1797759765",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_no_menu_msg_1797759765"
+    },
+    {
+      "name": "bot.py.bak_orig_links_1797758650",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_orig_links_1797758650"
+    },
+    {
+      "name": "bot.py.bak_repair_btns_1797761808",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_repair_btns_1797761808"
+    },
+    {
+      "name": "bot.py.bak_root_6_1797759496",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_root_6_1797759496"
+    },
+    {
+      "name": "bot.py.bak_route",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_route"
+    },
+    {
+      "name": "bot.py.bak_rshq",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_rshq"
+    },
+    {
+      "name": "bot.py.bak_rshq2",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_rshq2"
+    },
+    {
+      "name": "bot.py.bak_scope_fix",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_scope_fix"
+    },
+    {
+      "name": "bot.py.bak_stable_1797758714",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_stable_1797758714"
+    },
+    {
+      "name": "bot.py.bak_star_clean_1797759346",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_star_clean_1797759346"
+    },
+    {
+      "name": "bot.py.bak_start_kb",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_start_kb"
+    },
+    {
+      "name": "bot.py.bak_sub",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_sub"
+    },
+    {
+      "name": "bot.py.bak_trim_inline_1797759197",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_trim_inline_1797759197"
+    },
+    {
+      "name": "bot.py.bak_unified_fix_1797756977",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_unified_fix_1797756977"
+    },
+    {
+      "name": "bot.py.bak_unified_kb",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_unified_kb"
+    },
+    {
+      "name": "bot.py.bak_v2fix_1797761915",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.bak_v2fix_1797761915"
+    },
+    {
+      "name": "bot.py.finalbak",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot.py.finalbak"
+    },
+    {
+      "name": "bot_state.json",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bot_state.json"
+    },
+    {
+      "name": "cam.html",
+      "path": "imports/all_bots/data/data/com.termux/files/home/cam.html"
+    },
+    {
+      "name": "cam.html.bak_telemetry",
+      "path": "imports/all_bots/data/data/com.termux/files/home/cam.html.bak_telemetry"
+    },
+    {
+      "name": "ip_bot.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/ip_bot.py"
+    },
+    {
+      "name": "make_menus_part1.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/make_menus_part1.py"
+    },
+    {
+      "name": "make_menus_part2.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/make_menus_part2.py"
+    },
+    {
+      "name": "mobile_doctor_clean.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/mobile_doctor_clean.py"
+    },
+    {
+      "name": "mobile_doctor_full.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/mobile_doctor_full.py"
+    },
+    {
+      "name": "rshq_plugin.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/rshq_plugin.py"
+    },
+    {
+      "name": "server.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/server.py"
+    },
+    {
+      "name": "telemetry_route.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/telemetry_route.py"
+    },
+    {
+      "name": "tool.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/tool.py"
+    },
+    {
+      "name": "1_4970069308060206880.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/1_4970069308060206880.py"
+    },
+    {
+      "name": "1ip.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/1ip.py"
+    },
+    {
+      "name": "2_5220175492908339145.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/2_5220175492908339145.py"
+    },
+    {
+      "name": "4_5766946377540048020.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/4_5766946377540048020.py"
+    },
+    {
+      "name": "4_5954188547710784723.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/4_5954188547710784723.py"
+    },
+    {
+      "name": "Andro-Bom-main.zip",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/Andro-Bom-main.zip"
+    },
+    {
+      "name": "Bot (1).py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/Bot (1).py"
+    },
+    {
+      "name": "Bot.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/Bot.py"
+    },
+    {
+      "name": "DEC_بلاغات تكتوك نظام خاص (1) (1).py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/DEC_بلاغات تكتوك نظام خاص (1) (1).py"
+    },
+    {
+      "name": "DEC_بلاغات تكتوك نظام خاص (1).py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/DEC_بلاغات تكتوك نظام خاص (1).py"
+    },
+    {
+      "name": "FREE_بلاغات تيكتوك (1) (1).py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/FREE_بلاغات تيكتوك (1) (1).py"
+    },
+    {
+      "name": "FREE_بلاغات تيكتوك (1).py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/FREE_بلاغات تيكتوك (1).py"
+    },
+    {
+      "name": "Report Tiktok (1).py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/Report Tiktok (1).py"
+    },
+    {
+      "name": "Report Tiktok.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/Report Tiktok.py"
+    },
+    {
+      "name": "Report tele.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/Report tele.py"
+    },
+    {
+      "name": "Whatsapp-Spy (1).zip",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/Whatsapp-Spy (1).zip"
+    },
+    {
+      "name": "Whatsapp-Spy.zip",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/Whatsapp-Spy.zip"
+    },
+    {
+      "name": "backup_script.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/backup_script.py"
+    },
+    {
+      "name": "bot10 (1).py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/bot10 (1).py"
+    },
+    {
+      "name": "bot10 (2).py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/bot10 (2).py"
+    },
+    {
+      "name": "bot10.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/bot10.py"
+    },
+    {
+      "name": "enc-50-Tik Tok (1).py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/enc-50-Tik Tok (1).py"
+    },
+    {
+      "name": "exam_sheet.html",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/exam_sheet.html"
+    },
+    {
+      "name": "extracted.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/extracted.py"
+    },
+    {
+      "name": "subscribers.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/subscribers.py"
+    },
+    {
+      "name": "whatsapp (1).py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/whatsapp (1).py"
+    },
+    {
+      "name": "whatsapp.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/whatsapp.py"
+    },
+    {
+      "name": "اداة صيد يوزرات تيك .py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/اداة صيد يوزرات تيك .py"
+    },
+    {
+      "name": "اداة_فيس_بدون_تشفير_جديده_بتلي_@LY_SK_M4.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/اداة_فيس_بدون_تشفير_جديده_بتلي_@LY_SK_M4.py"
+    },
+    {
+      "name": "مجموعه ادوات فيس باداه وحدة.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/مجموعه ادوات فيس باداه وحدة.py"
+    },
+    {
+      "name": "مشتركين المشاكس.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/مشتركين المشاكس.py"
+    },
+    {
+      "name": "andro.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/Andro-Bom/andro.py"
+    },
+    {
+      "name": "extracted.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/downloads/check_out/extracted.py"
+    },
+    {
+      "name": "__init__.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/__init__.py"
+    },
+    {
+      "name": "__main__.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/__main__.py"
+    },
+    {
+      "name": "cli.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/cli.py"
+    },
+    {
+      "name": "__init__.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/core/__init__.py"
+    },
+    {
+      "name": "console.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/core/console.py"
+    },
+    {
+      "name": "device.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/core/device.py"
+    },
+    {
+      "name": "activity.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/modules/activity.py"
+    },
+    {
+      "name": "battery.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/modules/battery.py"
+    },
+    {
+      "name": "download.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/modules/download.py"
+    },
+    {
+      "name": "keyboard.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/modules/keyboard.py"
+    },
+    {
+      "name": "list.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/modules/list.py"
+    },
+    {
+      "name": "network.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/modules/network.py"
+    },
+    {
+      "name": "openurl.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/modules/openurl.py"
+    },
+    {
+      "name": "press.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/modules/press.py"
+    },
+    {
+      "name": "screenshot.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/modules/screenshot.py"
+    },
+    {
+      "name": "shell.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/modules/shell.py"
+    },
+    {
+      "name": "sleep.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/modules/sleep.py"
+    },
+    {
+      "name": "upload.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/modules/upload.py"
+    },
+    {
+      "name": "wifi.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/ghost/ghost/modules/wifi.py"
+    },
+    {
+      "name": "__init__.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/ghost/build/lib/ghost/__init__.py"
+    },
+    {
+      "name": "__main__.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/ghost/build/lib/ghost/__main__.py"
+    },
+    {
+      "name": "cli.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/ghost/build/lib/ghost/cli.py"
+    },
+    {
+      "name": "Index.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/WIFI-HACKING/Index.py"
+    },
+    {
+      "name": "WIFI.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/WIFI-HACKING/WIFI.py"
+    },
+    {
+      "name": "bot.cpython-313.pyc",
+      "path": "imports/all_bots/data/data/com.termux/files/home/__pycache__/bot.cpython-313.pyc"
+    },
+    {
+      "name": "bot.py.bak.cpython-313.pyc",
+      "path": "imports/all_bots/data/data/com.termux/files/home/__pycache__/bot.py.bak.cpython-313.pyc"
+    },
+    {
+      "name": "bot.py.bak.vip.cpython-313.pyc",
+      "path": "imports/all_bots/data/data/com.termux/files/home/__pycache__/bot.py.bak.vip.cpython-313.pyc"
+    },
+    {
+      "name": "bot.py.cpython-313.pyc",
+      "path": "imports/all_bots/data/data/com.termux/files/home/__pycache__/bot.py.cpython-313.pyc"
+    },
+    {
+      "name": "telemetry_route.cpython-313.pyc",
+      "path": "imports/all_bots/data/data/com.termux/files/home/__pycache__/telemetry_route.cpython-313.pyc"
+    },
+    {
+      "name": "bot.py.bak",
+      "path": "imports/all_bots/data/data/com.termux/files/home/backups/bot.py.bak"
+    },
+    {
+      "name": "بوت اختراق توتير.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bots_pack/بوت اختراق توتير.py"
+    },
+    {
+      "name": "بوت اختصار روابط.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bots_pack/بوت اختصار روابط.py"
+    },
+    {
+      "name": "بوت ترجمه.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bots_pack/بوت ترجمه.py"
+    },
+    {
+      "name": "بوت فحص فيزات.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bots_pack/بوت فحص فيزات.py"
+    },
+    {
+      "name": "bot_file",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/bot_file"
+    },
+    {
+      "name": "Nizam.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE/js/Nizam.js"
+    },
+    {
+      "name": "script.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE/js/script.js"
+    },
+    {
+      "name": "showHide.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE/js/showHide.js"
+    },
+    {
+      "name": "selow.html",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE2/fonts/selow.html"
+    },
+    {
+      "name": "gift-zone.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE2/index_files/gift-zone.js"
+    },
+    {
+      "name": "alert-zone.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE2/js-zone/alert-zone.js"
+    },
+    {
+      "name": "eruda.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE2/js-zone/eruda.js"
+    },
+    {
+      "name": "ionicons.esm.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE2/js-zone/ionicons.esm.js"
+    },
+    {
+      "name": "ionicons.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE2/js-zone/ionicons.js"
+    },
+    {
+      "name": "jquery.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE2/js-zone/jquery.js"
+    },
+    {
+      "name": "main-zone.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE2/js-zone/main-zone.js"
+    },
+    {
+      "name": "showHide.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE2/js-zone/showHide.js"
+    },
+    {
+      "name": "slider.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE2/js-zone/slider.js"
+    },
+    {
+      "name": "snow.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE2/js-zone/snow.js"
+    },
+    {
+      "name": "swipper.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE2/js-zone/swipper.js"
+    },
+    {
+      "name": "v84a3a4012de94ce1a686ba8c167c359c1696973893317.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE2/js-zone/v84a3a4012de94ce1a686ba8c167c359c1696973893317.js"
+    },
+    {
+      "name": "zero-zone.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/FREEFIRE2/js-zone/zero-zone.js"
+    },
+    {
+      "name": "click.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/GLACIER(PUBG)/js/click.js"
+    },
+    {
+      "name": "popup.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/GLACIER(PUBG)/js/popup.js"
+    },
+    {
+      "name": "tab.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/GLACIER(PUBG)/js/tab.js"
+    },
+    {
+      "name": "timer.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/GLACIER(PUBG)/js/timer.js"
+    },
+    {
+      "name": "gift-zone.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/SPIN/index_files/gift-zone.js"
+    },
+    {
+      "name": "alert-zone.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/SPIN/js-zone/alert-zone.js"
+    },
+    {
+      "name": "jquery.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/SPIN/js-zone/jquery.js"
+    },
+    {
+      "name": "main-zone.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/SPIN/js-zone/main-zone.js"
+    },
+    {
+      "name": "selowx.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/SPIN/js-zone/selowx.js"
+    },
+    {
+      "name": "showHide.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/SPIN/js-zone/showHide.js"
+    },
+    {
+      "name": "slider.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/SPIN/js-zone/slider.js"
+    },
+    {
+      "name": "zero-zone.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/SPIN/js-zone/zero-zone.js"
+    },
+    {
+      "name": "script.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/discord/script.js"
+    },
+    {
+      "name": "script.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/facebook/script.js"
+    },
+    {
+      "name": "badge_android_english-en.png",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/instagram/badge_android_english-en.png"
+    },
+    {
+      "name": "ConvergedLoginPaginatedStrings.EN.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/microsoft/ConvergedLoginPaginatedStrings.EN.js"
+    },
+    {
+      "name": "ConvergedLoginPaginatedStrings.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/microsoft/ConvergedLoginPaginatedStrings.js"
+    },
+    {
+      "name": "ConvergedLogin_PCore.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/microsoft/ConvergedLogin_PCore.js"
+    },
+    {
+      "name": "boot.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/microsoft/boot.js"
+    },
+    {
+      "name": "boot_002.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/microsoft/boot_002.js"
+    },
+    {
+      "name": "boot_003.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/microsoft/boot_003.js"
+    },
+    {
+      "name": "boot_004.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/microsoft/boot_004.js"
+    },
+    {
+      "name": "prefetch.html",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/microsoft/prefetch.html"
+    },
+    {
+      "name": "none.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/netflix/none.js"
+    },
+    {
+      "name": "none_002.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/netflix/none_002.js"
+    },
+    {
+      "name": "sdk.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/netflix/sdk.js"
+    },
+    {
+      "name": "xaOI6zd9HW9.html",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/netflix/xaOI6zd9HW9.html"
+    },
+    {
+      "name": "jquery.min.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/tiktok/jquery.min.js"
+    },
+    {
+      "name": "jscript.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/tiktok/jscript.js"
+    },
+    {
+      "name": "script.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/review_bot/extracted/tset/facebook/script.js"
+    },
+    {
+      "name": "1ip.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/1ip.py"
+    },
+    {
+      "name": "Bot (1).py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/Bot (1).py"
+    },
+    {
+      "name": "Bot.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/Bot.py"
+    },
+    {
+      "name": "DEC_بلاغات تكتوك نظام خاص (1) (1).py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/DEC_بلاغات تكتوك نظام خاص (1) (1).py"
+    },
+    {
+      "name": "DEC_بلاغات تكتوك نظام خاص (1).py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/DEC_بلاغات تكتوك نظام خاص (1).py"
+    },
+    {
+      "name": "FREE_بلاغات تيكتوك (1) (1).py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/FREE_بلاغات تيكتوك (1) (1).py"
+    },
+    {
+      "name": "FREE_بلاغات تيكتوك (1).py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/FREE_بلاغات تيكتوك (1).py"
+    },
+    {
+      "name": "Report Tiktok (1).py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/Report Tiktok (1).py"
+    },
+    {
+      "name": "Report Tiktok.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/Report Tiktok.py"
+    },
+    {
+      "name": "Report tele.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/Report tele.py"
+    },
+    {
+      "name": "Whatsapp-Spy (1).zip",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/Whatsapp-Spy (1).zip"
+    },
+    {
+      "name": "Whatsapp-Spy.zip",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/Whatsapp-Spy.zip"
+    },
+    {
+      "name": "bot10 (1).py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/bot10 (1).py"
+    },
+    {
+      "name": "bot10 (2).py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/bot10 (2).py"
+    },
+    {
+      "name": "bot10.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/bot10.py"
+    },
+    {
+      "name": "enc-50-Tik Tok (1).py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/enc-50-Tik Tok (1).py"
+    },
+    {
+      "name": "whatsapp (1).py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/whatsapp (1).py"
+    },
+    {
+      "name": "whatsapp.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/whatsapp.py"
+    },
+    {
+      "name": "اداة صيد يوزرات تيك .py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/اداة صيد يوزرات تيك .py"
+    },
+    {
+      "name": "اداة_فيس_بدون_تشفير_جديده_بتلي_@LY_SK_M4.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/اداة_فيس_بدون_تشفير_جديده_بتلي_@LY_SK_M4.py"
+    },
+    {
+      "name": "مشتركين المشاكس.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/مشتركين المشاكس.py"
+    },
+    {
+      "name": "موقع_القياده_ابن_الفيوم_999_سحب_معلومات_1.html",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bots/bot_new/موقع_القياده_ابن_الفيوم_999_سحب_معلومات_1.html"
+    },
+    {
+      "name": "bot.log",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bots/clean_bot/bot.log"
+    },
+    {
+      "name": "bot.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/bots/clean_bot/bot.py"
+    },
+    {
+      "name": "bot.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/my_bot/bot.py"
+    },
+    {
+      "name": "bot.cpython-313.pyc",
+      "path": "imports/all_bots/data/data/com.termux/files/home/my_bot/__pycache__/bot.cpython-313.pyc"
+    },
+    {
+      "name": "index.html",
+      "path": "imports/all_bots/data/data/com.termux/files/home/mido-hub/index.html"
+    },
+    {
+      "name": "run_alert.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/mido-hub/run_alert.py"
+    },
+    {
+      "name": "sw.js",
+      "path": "imports/all_bots/data/data/com.termux/files/home/mido-hub/sw.js"
+    },
+    {
+      "name": "alerts.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/mido-hub/core/alerts.py"
+    },
+    {
+      "name": "monitor.py",
+      "path": "imports/all_bots/data/data/com.termux/files/home/mido-hub/core/monitor.py"
     }
   ]
 }

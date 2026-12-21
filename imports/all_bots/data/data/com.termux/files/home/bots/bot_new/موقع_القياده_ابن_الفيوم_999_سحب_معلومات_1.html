@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ القيادة ابن  سيد الاسطوره الأصلي 999 - Cyber Core Access</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --hacker-green: #00ff41;
+            --hacker-red: #ff0033;
+            --hacker-blue: #00f0ff;
+            --pure-black: #030305;
+            --dark-card: #080c14;
+            --border-green: rgba(0, 255, 65, 0.4);
+            --border-red: rgba(255, 0, 51, 0.5);
+            --border-blue: rgba(0, 240, 255, 0.4);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', 'Share Tech Mono', monospace, sans-serif;
+        }
+        
+        body {
+            background-color: var(--pure-black);
+            color: var(--hacker-green);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Lock Screen Overlay */
+        #lockOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(3, 3, 5, 0.98);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .lock-card {
+            background: rgba(8, 12, 20, 0.95);
+            border: 2px solid var(--hacker-red);
+            border-radius: 16px;
+            padding: 30px 25px;
+            text-align: center;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: 0 0 40px rgba(255, 0, 51, 0.35), inset 0 0 20px rgba(0, 240, 255, 0.1);
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Top Pyramid & Glowing Eye Symbol */
+        .pyramid-container {
+            position: relative;
+            width: 90px;
+            height: 80px;
+            margin: 0 auto 10px auto;
+        }
+
+        .pyramid {
+            width: 0;
+            height: 0;
+            border-left: 45px solid transparent;
+            border-right: 45px solid transparent;
+            border-bottom: 75px solid rgba(255, 0, 51, 0.2);
+            position: absolute;
+            top: 0;
+            left: 0;
+            filter: drop-shadow(0 0 10px var(--hacker-red));
+        }
+
+        .pyramid-border {
+            width: 0;
+            height: 0;
+            border-left: 43px solid transparent;
+            border-right: 43px solid transparent;
+            border-bottom: 72px solid var(--dark-card);
+            position: absolute;
+            top: 3px;
+            left: 2px;
+        }
+
+        .all-seeing-eye {
+            position: absolute;
+            top: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--hacker-blue);
+            font-size: 1.6rem;
+            text-shadow: 0 0 15px var(--hacker-blue), 0 0 30px var(--hacker-blue);
+            animation: eyePulse 2s infinite alternate;
+        }
+
+        @keyframes eyePulse {
+            0% { transform: translateX(-50%) scale(0.9); opacity: 0.8; }
+            100% { transform: translateX(-50%) scale(1.1); opacity: 1; filter: drop-shadow(0 0 15px var(--hacker-red)); }
+        }
+
+        /* Cyber Skull Header */
+        .skull-header {
+            margin-bottom: 15px;
+        }
+
+        .cyber-skull-icon {
+            font-size: 3rem;
+            color: var(--hacker-red);
+            text-shadow: 0 0 20px var(--hacker-red);
+        }
+
+        .lock-title {
+            color: #fff;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-top: 5px;
+            text-shadow: 0 0 15px var(--hacker-green);
+            letter-spacing: 1px;
+        }
+
+        .lock-subtitle {
+            color: var(--hacker-blue);
+            font-size: 0.85rem;
+            font-family: 'Share Tech Mono', monospace;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .lock-input-group {
+            margin-bottom: 20px;
+        }
+
+        .lock-input {
+            width: 100%;
+            padding: 14px;
+            background: #000;
+            border: 2px solid var(--hacker-blue);
+            border-radius: 8px;
+            color: var(--hacker-green);
+            text-align: center;
+            font-size: 1.4rem;
+            letter-spacing: 6px;
+            font-family: 'Share Tech Mono', monospace;
+            transition: all 0.3s;
+        }
+
+        .lock-input:focus {
+            outline: none;
+            border-color: var(--hacker-red);
+            box-shadow: 0 0 20px rgba(255, 0, 51, 0.6);
+        }
+
+        .lock-btn {
+            width: 100%;
+            padding: 14px;
+            background: #000;
+            color: var(--hacker-blue);
+            border: 2px solid var(--hacker-blue);
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+        }
+
+        .lock-btn:hover {
+            background: var(--hacker-blue);
+            color: #000;
+            box-shadow: 0 0 30px var(--hacker-blue);
+        }
+
+        .error-msg {
+            color: var(--hacker-red);
+            font-size: 0.9rem;
+            margin-top: 10px;
+            display: none;
+            font-weight: bold;
+        }
+
+        /* Bottom Monster Badge (Monster + 999) */
+        .monster-badge-container {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px dashed var(--border-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            padding: 10px;
+        }
+
+        .monster-icon {
+            font-size: 2.2rem;
+            color: var(--hacker-red);
+            filter: drop-shadow(0 0 10px var(--hacker-red));
+            animation: monsterGlow 1.5s infinite alternate;
+        }
+
+        @keyframes monsterGlow {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); filter: drop-shadow(0 0 20px var(--hacker-green)); }
+        }
+
+        .monster-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff;
+            font-family: 'Share Tech Mono', monospace;
+            text-shadow: 0 0 10px var(--hacker-green);
+        }
+
+        /* Matrix Rain & Background */
+        #matrixCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            opacity: 0.25;
+        }
+        
+        .cyber-grid {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 51, 0.03) 1px, transparent 1px);
+            background-size: 35px 35px;
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 25px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Header */
+        .main-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 30px 20px;
+            background: rgba(8, 12, 20, 0.95);
+            border-radius: 12px;
+            border: 2px solid var(--hacker-green);
+            box-shadow: 0 0 25px rgba(0, 255, 65, 0.25), inset 0 0 15px rgba(255, 0, 51, 0.2);
+        }
+        
+        h1 {
+            color: var(--hacker-green);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px var(--hacker-green);
+        }
+
+        h1 span {
+            color: var(--hacker-red);
+            text-shadow: 0 0 15px var(--hacker-red);
+        }
+        
+        .subtitle {
+            color: var(--hacker-blue);
+            font-size: 1.1rem;
+            font-family: 'Share Tech Mono', monospace;
+        }
+        
+        /* Control Panel */
+        .cyber-panel {
+            background: var(--dark-card);
+            border-radius: 12px;
+            border: 1px solid var(--hacker-green);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.9);
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .panel-title {
+            color: var(--hacker-red);
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-red);
+            text-shadow: 0 0 10px var(--hacker-red);
+        }
+        
+        /* Input Grid */
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .input-box {
+            background: rgba(0, 0, 0, 0.85);
+            border: 1px solid var(--border-green);
+            border-radius: 8px;
+            padding: 15px;
+        }
+        
+        .input-box:hover {
+            border-color: var(--hacker-green);
+            box-shadow: 0 0 10px rgba(0, 255, 65, 0.2);
+        }
+        
+        .input-label {
+            color: var(--hacker-green);
+            font-size: 1rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .input-label i {
+            color: var(--hacker-red);
+        }
+        
+        .cyber-input, .cyber-select, .cyber-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: #000;
+            border: 1px solid var(--border-green);
+            border-radius: 6px;
+            color: var(--hacker-green);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .cyber-input {
+            direction: ltr;
+        }
+        
+        .cyber-input:focus, .cyber-select:focus, .cyber-textarea:focus {
+            outline: none;
+            border-color: var(--hacker-red);
+            box-shadow: 0 0 12px rgba(255, 0, 51, 0.5);
+            color: #fff;
+        }
+
+        .cyber-textarea {
+            height: 80px;
+            resize: vertical;
+            direction: ltr;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        /* Result Display Box */
+        .info-result-box {
+            background: #000;
+            border: 1px solid var(--hacker-red);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            display: none;
+            box-shadow: inset 0 0 10px rgba(255, 0, 51, 0.2);
+        }
+
+        .info-item {
+            font-size: 1rem;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed rgba(0, 255, 65, 0.2);
+            padding-bottom: 5px;
+        }
+
+        .info-key {
+            color: var(--hacker-red);
+            font-weight: bold;
+        }
+
+        .info-val {
+            color: var(--hacker-green);
+            font-family: 'Share Tech Mono', monospace;
+        }
+        
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+        
+        .btn-hacker-green {
+            background: #000;
+            color: var(--hacker-green);
+            font-weight: bold;
+            border: 2px solid var(--hacker-green);
+            padding: 14px 28px;
+            border-radius: 6px;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 0 10px rgba(0, 255, 65, 0.2);
+        }
+        
+        .btn-hacker-green:hover {
+            background: var(--hacker-green);
+            color: #000;
+            box-shadow: 0 0 25px var(--hacker-green);
+        }
+
+        .btn-hacker-red {
+            background: #000;
+            color: var(--hacker-red);
+            font-weight: bold;
+            border: 2px solid var(--hacker-red);
+            padding: 14px 28px;
+            border-radius: 6px;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 0 10px rgba(255, 0, 51, 0.2);
+        }
+
+        .btn-hacker-red:hover {
+            background: var(--hacker-red);
+            color: #fff;
+            box-shadow: 0 0 25px var(--hacker-red);
+        }
+
+        /* Terminal Footer */
+        .terminal-box {
+            background: #000;
+            border: 1px solid var(--hacker-green);
+            border-top: 3px solid var(--hacker-red);
+            border-radius: 8px;
+            padding: 18px;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .terminal-header {
+            color: var(--hacker-red);
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid rgba(255, 0, 51, 0.3);
+            padding-bottom: 5px;
+        }
+
+        .terminal-logs {
+            color: var(--hacker-green);
+            font-size: 0.9rem;
+            max-height: 160px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .input-grid { grid-template-columns: 1fr; }
+            .action-buttons { flex-direction: column; }
+            h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cyber Lock Overlay -->
+    <div id="lockOverlay">
+        <div class="lock-card">
+            <!-- Pyramid & Glowing Eye Symbol -->
+            <div class="pyramid-container">
+                <div class="pyramid"></div>
+                <div class="pyramid-border"></div>
+                <i class="fas fa-eye all-seeing-eye"></i>
+            </div>
+
+            <!-- Skull Header & Title -->
+            <div class="skull-header">
+                <i class="fas fa-skull-crossbones cyber-skull-icon"></i>
+            </div>
+            <h2 class="lock-title">القيادة يداش 999</h2>
+            <div class="lock-subtitle">[ SYSTEM PROTECTED BY CYBER CORE ]</div>
+            
+            <!-- Password Entry -->
+            <div class="lock-input-group">
+                <input type="password" id="passInput" class="lock-input" placeholder="أدخل كلمة السر" maxlength="10">
+            </div>
+            
+            <button class="lock-btn" id="unlockBtn">دخول النظام ⚡</button>
+            <div class="error-msg" id="errorMsg">رمز الدخول غير صحيح!</div>
+
+            <!-- Bottom Monster & 999 Emblem -->
+            <div class="monster-badge-container">
+                <i class="fas fa-dragon monster-icon"></i>
+                <span class="monster-text">sayed [999]</span>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="matrixCanvas"></canvas>
+    <div class="cyber-grid"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="main-header">
+            <h1>القيادة <span>ابن الفيوم 999</span></h1>
+            <div class="subtitle">[ SYSTEM STATUS: ONLINE | HACKER MODE ACTIVATED ]</div>
+        </header>
+
+        <!-- Main Panel -->
+        <main class="cyber-panel">
+            <div class="panel-title">
+                <i class="fas fa-terminal"></i>
+                لوحة التحكم والمحاكاة - Unban & Identity Simulator
+            </div>
+
+            <div class="input-grid">
+                <div class="input-box">
+                    <div class="input-label">
+                        <i class="fas fa-microchip"></i>
+                        رقم الهاتف المستهدف
+                    </div>
+                    <input type="text" id="phoneNum" class="cyber-input" placeholder="+201234567890">
+                </div>
+
+                <div class="input-box">
+                    <div class="input-label">
+                        <i class="fas fa-server"></i>
+                        بريد الدعم الموجه له
+                    </div>
+                    <select id="supportEmail" class="cyber-select">
+                        <option value="support@support.whatsapp.com">support@support.whatsapp.com (عام)</option>
+                        <option value="android_web@support.whatsapp.com">android_web@support.whatsapp.com (أندرويد)</option>
+                        <option value="iphone_web@support.whatsapp.com">iphone_web@support.whatsapp.com (آيفون)</option>
+                    </select>
+                </div>
+
+                <div class="input-box full-width">
+                    <div class="input-label">
+                        <i class="fas fa-code"></i>
+                        كود / كليشة الطلب
+                    </div>
+                    <textarea id="mailBody" class="cyber-textarea">Hello WhatsApp Support Team,
+
+My phone number was banned by mistake. I have not violated any terms of service. Please review my account and restore my service.
+
+My Phone Number: </textarea>
+                </div>
+            </div>
+
+            <!-- Fake Info Result Box -->
+            <div class="info-result-box" id="infoResult">
+                <div class="info-item">
+                    <span class="info-key">الاسم الرباعي:</span>
+                    <span class="info-val" id="fakeFullName">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-key">اسم الأم:</span>
+                    <span class="info-val" id="fakeMotherName">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-key">الرقم القومي (وهمي):</span>
+                    <span class="info-val" id="fakeNationalId">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-key">حالة الحساب:</span>
+                    <span class="info-val" style="color: var(--hacker-red);" id="fakeStatus">[BANNED]</span>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="action-buttons">
+                <button class="btn-hacker-green" id="lookupBtn">
+                    <i class="fas fa-user-secret"></i>
+                    توليد بيانات الرقم (وهمي)
+                </button>
+                <button class="btn-hacker-red" id="sendBtn">
+                    <i class="fas fa-paper-plane"></i>
+                    إرسال الكود للبريد
+                </button>
+            </div>
+        </main>
+
+        <!-- Terminal -->
+        <div class="terminal-box">
+            <div class="terminal-header">
+                <i class="fas fa-skull"></i>
+                HACKER TERMINAL LOGS
+            </div>
+            <div class="terminal-logs" id="terminalLog">
+> [SYSTEM INITIALIZED...]
+> READY FOR SIMULATION...
+> AWAITING USER INPUT.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Password Verification Script
+        const CORRECT_PASS = "2008";
+        
+        function verifyPassword() {
+            const passInput = document.getElementById('passInput').value;
+            const errorMsg = document.getElementById('errorMsg');
+            const overlay = document.getElementById('lockOverlay');
+
+            if (passInput === CORRECT_PASS) {
+                overlay.style.display = 'none';
+                log("SYSTEM ACCESS GRANTED. WELCOME YADASH 999.");
+            } else {
+                errorMsg.style.display = 'block';
+                document.getElementById('passInput').value = '';
+            }
+        }
+
+        document.getElementById('unlockBtn').addEventListener('click', verifyPassword);
+        
+        document.getElementById('passInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                verifyPassword();
+            }
+        });
+
+        // Matrix Canvas Effect
+        const canvas = document.getElementById('matrixCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ#$@%&*';
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(3, 3, 5, 0.08)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = chars[Math.floor(Math.random() * chars.length)];
+                ctx.fillStyle = i % 4 === 0 ? '#ff0033' : '#00ff41';
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 35);
+
+        function log(msg) {
+            const terminal = document.getElementById('terminalLog');
+            const time = new Date().toLocaleTimeString();
+            terminal.textContent += `\n> [${time}] ${msg}`;
+            terminal.scrollTop = terminal.scrollHeight;
+        }
+
+        // Fake Data Pools
+        const fullNames = [
+            "أحمد محمود السيد إسماعيل",
+            "محمد عبد السلام حسن الشراوي",
+            "كريم إبراهيم علي مصطفى",
+            "عمر خالد عبد العزيز الفقي",
+            "علي الأكبر يوسف العراقي"
+        ];
+
+        const motherNames = [
+            "فاطمة أحمد السيد",
+            "زينب محمد عبد الرحيم",
+            "سعيدة محمود علي",
+            "منى عبد الفتاح حسن",
+            "مريم إبراهيم خليل"
+        ];
+
+        document.getElementById('lookupBtn').addEventListener('click', function() {
+            const num = document.getElementById('phoneNum').value.trim();
+            if(!num) {
+                alert('ادخل الرقم أولاً!');
+                return;
+            }
+
+            log(`GENERATING FAKE PROFILE FOR: ${num}...`);
+
+            setTimeout(() => {
+                const randomFullName = fullNames[Math.floor(Math.random() * fullNames.length)];
+                const randomMotherName = motherNames[Math.floor(Math.random() * motherNames.length)];
+                
+                const randomNID = "2" + Math.floor(Math.random() * 89 + 10) + "05" + Math.floor(Math.random() * 28 + 10) + "010" + Math.floor(Math.random() * 8999 + 1000);
+
+                document.getElementById('fakeFullName').textContent = randomFullName;
+                document.getElementById('fakeMotherName').textContent = randomMotherName;
+                document.getElementById('fakeNationalId').textContent = randomNID;
+                document.getElementById('infoResult').style.display = 'block';
+
+                log(`[DEMO SUCCESS] DATA GENERATED`);
+                log(`FULL NAME: ${randomFullName}`);
+                log(`MOTHER: ${randomMotherName}`);
+                log(`NATIONAL ID: ${randomNID}`);
+            }, 600);
+        });
+
+        document.getElementById('sendBtn').addEventListener('click', function() {
+            const num = document.getElementById('phoneNum').value.trim();
+            const email = document.getElementById('supportEmail').value;
+            let body = document.getElementById('mailBody').value;
+
+            if(!num) {
+                alert('يرجى كتابة الرقم المستهدف!');
+                return;
+            }
+
+            const subject = encodeURIComponent(`Unban My WhatsApp Account ${num}`);
+            const fullBody = encodeURIComponent(body + " " + num);
+
+            log(`REDIRECTING TO EMAIL CLIENT -> ${email}`);
+            
+            window.location.href = `mailto:${email}?subject=${subject}&body=${fullBody}`;
+        });
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+import html
+import json
+import os
+import time
+import telebot
+from telebot import types
+
+BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
+ADMIN_ID = int(os.getenv("ADMIN_ID", "0") or "0")
+
+if not BOT_TOKEN:
+    raise RuntimeError("BOT_TOKEN is missing. Export it or source .env first.")
+
+TEMPLATES_FILE = "copy_items.json"
+STATE_FILE = "bot_state.json"
+MENUS_FILE = "menus.json"
+
+PENDING_ADD = {}
+USER_MENU = {}
+USER_MODE_OVERRIDE = {}  # uid -> "user" or None (admin)
+
+
+def load_json(path, default):
+    if not os.path.exists(path):
+        return default
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return default
+
+
+def save_json(path, data):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+
+DEFAULT_TEMPLATES = {
+    "hello": "أهلاً بك! تواصل معنا لأي استفسار بخصوص الكورسات أو البوتات.",
+    "support": "للدعم وطلبات الاسترجاع أو البوتات المخصصة: تواصل مع الإدارة عبر القنوات الرسمية.",
+    "sec_malware": "البرمجيات الخبيثة (RAT / Payload): تعتمد على تثبيت ملفات من مصادر غير موثوقة أو منح صلاحيات عالية. الحماية: التحميل من المتاجر الرسمية ومراجعة الأذونات.",
+    "atk_server": "الملفات الملغمة: محاولة إخفاء أداة وراء شكل مألوف. الحماية: فحص الملفات وعدم تشغيل أي ملف مجهول.",
+    "atk_payload": "البايلود: حمولة تفتح مسار تحكم عند تثبيتها. الحماية: تحديث النظام وحظر التثبيت من مصادر مجهولة.",
+    "atk_links": "أمان الروابط والمتصفح: التصيد والروابط المزيفة أخطر من الشائعات. الحماية: تحديث المتصفح وتفعيل 2FA.",
+    "atk_lan": "الشبكات المحلية (ARP Spoofing / MITM): اعتراض البيانات على الشبكات العامة. الحماية: تجنب الشبكات المفتوحة واستخدام اتصال مشفر.",
+    "atk_bt": "البلوتوث: مخاطر الإقران أو الاستقبال التلقائي. الحماية: إغلاق البلوتوث عند عدم الحاجة.",
+    "atk_usb": "USB: مخاطر المنافذ والوسائط المجهولة. الحماية: قفل الجهاز وعدم توصيل وسائط مجهولة.",
+    "atk_fake_apps": "الهندسة الاجتماعية والبرامج المخادعة: خداع المستخدم لتسليم بيانات أو صلاحيات. الحماية: التحقق من الهوية دائماً.",
+    "atk_advanced": "الجلسات والكوكيز: حماية الحسابات تعتمد على العزل والتحديث. الحماية: عدم لصق أكواد غريبة في المتصفح.",
+    "sec_creds": "حماية كلمات المرور: تجنب تكرارها واستخدم مدير كلمات مرور وPasskeys أو Authenticator."
+}
+
+COPY_ITEMS = load_json(TEMPLATES_FILE, DEFAULT_TEMPLATES.copy())
+if not COPY_ITEMS:
+    COPY_ITEMS = DEFAULT_TEMPLATES.copy()
+save_json(TEMPLATES_FILE, COPY_ITEMS)
+
+STATE = load_json(STATE_FILE, {"buttons_count": 0, "layout": "default"})
+MENUS_DATA = load_json(MENUS_FILE, {})
+
+BUTTON_TO_MENU = {
+    "🛡️ تعلم الأمن السيبراني": "attacks_menu",
+    "تعلم الامن السبراني": "attacks_menu",
+    "الاختراقات 🚧": "attacks_menu",
+    "💻 أدوات وTermux": "termux_menu",
+    "ترمكس 🗡": "termux_menu",
+    "🤖 أدوات AI": "ai_menu",
+    "💳 محافظ ومدفوعات": "payments_menu",
+    "🛠️ استرجاع الحسابات": "recovery_menu",
+}
+
+bot = telebot.TeleBot(BOT_TOKEN, parse_mode="HTML")
+
+
+def is_admin(uid):
+    if ADMIN_ID != 0 and uid == ADMIN_ID:
+        return USER_MODE_OVERRIDE.get(uid) != "user"
+    return False
+
+
+def build_admin_keyboard():
+    kb = types.ReplyKeyboardMarkup(resize_keyboard=True)
+    kb.row(types.KeyboardButton("END | +"))
+    kb.row(types.KeyboardButton("⚙️ الإعدادات"), types.KeyboardButton("تغيير مكان الازرار"))
+    kb.row(types.KeyboardButton("👤 تجربة كمستخدم"))
+    kb.row(types.KeyboardButton("📋 القوالب"), types.KeyboardButton("➕ قالب جديد"))
+    kb.row(types.KeyboardButton("🗂️ القوائم"))
+    return kb
+
+
+def build_menu_keyboard(menu_key, uid=None):
+    menu = MENUS_DATA.get(menu_key) or MENUS_DATA.get("root") or {}
+    rows = menu.get("rows", [])
+    kb = types.ReplyKeyboardMarkup(resize_keyboard=True)
+    for row in rows:
+        kb.row(*[types.KeyboardButton(str(x)) for x in row])
+    if uid is not None and ADMIN_ID != 0 and uid == ADMIN_ID and menu_key == "root":
+        kb.row(types.KeyboardButton("⚙️ لوحة الأدمن"))
+    return kb
+
+
+def send_copyable(chat_id, title, text):
+    safe_title = html.escape(title)
+    safe_text = html.escape(text)
+    chunk_size = 3500
+    if len(safe_text) <= chunk_size:
+        bot.send_message(chat_id, f"<b>{safe_title}</b>\n<code>{safe_text}</code>")
+    else:
+        for i in range(0, len(safe_text), chunk_size):
+            part = safe_text[i:i + chunk_size]
+            bot.send_message(chat_id, f"<b>{safe_title} ({i // chunk_size + 1})</b>\n<code>{part}</code>")
+
+
+
+FALLBACK_ITEMS = {
+    "فيس بوك": "support", "انستغرام": "support", "واتساب ✓": "support",
+    "تلجرام ⚙": "hello", "شروحات": "hello", "تيك توك": "hello",
+    "المزيد من البوتات 🌊": "support", "برامج هكر": "sec_malware", "برمجيات": "hello",
+    "كالي لنكس 🗡": "hello", "ميتاسوبليت": "atk_advanced", "ارقام وهمي 💀": "support",
+    "بايثون/صيد": "hello", "بطاقات جوجل بلاي 💳": "support", "الشبكات 🌐": "atk_lan",
+    "ألعاب 🎮": "hello", "مواقع 🌐 متنوعه": "hello", "برامج تصميم": "hello",
+    "برامج مهكره": "atk_fake_apps", "برامج مدفوعة": "support",
+    "♣️ الانترنت المظلم 🏴": "atk_advanced", "قسم التطوير 🔭": "hello",
+    "🏰 سكتشوير": "hello", "برامج RAT 👾": "atk_payload",
+    "محرك البحث المتطور 🔎": "hello", "حول الكمبيوتر": "atk_usb",
+    "الاندرويد": "atk_payload", "علم الحاسوب": "hello",
+    "الهندسة الخبيثة 💻": "atk_fake_apps", "قسم الاستضافات 📑": "support",
+    "قسم gut hub 📑": "hello", "قسم سورسعات": "hello",
+    "اوامر BotFather 📑": "hello", "قسم السيرفرات 📑": "atk_server",
+    "قسم الكتب 📚": "hello", "قسم المشاريع 💻": "hello",
+    "الابلاغ عن مشكله 👾": "support", "الحمايه والأمن": "sec_creds",
+    "عروض وتخفيضات 🌪️": "support",
+}
+
+def find_menu_item_template(menu_key, text):
+    menu = MENUS_DATA.get(menu_key, {})
+    items = menu.get("items", {})
+    if text in items:
+        return items[text]
+    for m in MENUS_DATA.values():
+        if text in m.get("items", {}):
+            return m["items"][text]
+    return FALLBACK_ITEMS.get(text)
+
+
+@bot.message_handler(commands=["start"])
+def cmd_start(message):
+    uid = message.from_user.id
+    USER_MENU[uid] = "root"
+    mode_label = "أدمن" if is_admin(uid) else "مستخدم"
+    header = (
+        f"الأزرار: {STATE.get('buttons_count', 0)} | "
+        f"القوالب: {len(COPY_ITEMS)} | الوضع: {mode_label}\n\n"
+        "أوامر البوت:\n"
+        "\u200e/id — معرفة رقم الـ ID\n"
+        "\u200e/list — عرض القوالب مع أزرار نسخ\n"
+        "\u200e/copy الاسم — نسخ قالب جاهز\n"
+        "\u200e/addcopy الاسم | النص — إضافة أو تعديل قالب\n"
+        "\u200e/delcopy الاسم — حذف قالب\n"
+        "\u200e/menu — فتح شجرة الأقسام"
+    )
+    kb = build_admin_keyboard() if is_admin(uid) else build_menu_keyboard("root", uid)
+    bot.send_message(message.chat.id, header, reply_markup=kb)
+
+
+@bot.message_handler(commands=["menu"])
+def cmd_menu(message):
+    uid = message.from_user.id
+    USER_MENU[uid] = "root"
+    bot.send_message(message.chat.id, "اختر القسم:", reply_markup=build_menu_keyboard("root", uid))
+
+
+@bot.message_handler(commands=["id"])
+def cmd_id(message):
+    bot.reply_to(message, f"ID: <code>{message.from_user.id}</code>")
+
+
+@bot.message_handler(commands=["list"])
+def cmd_list(message):
+    if not COPY_ITEMS:
+        bot.reply_to(message, "لا توجد قوالب حالياً.")
+        return
+    markup = types.InlineKeyboardMarkup(row_width=2)
+    buttons = [
+        types.InlineKeyboardButton(text=f"📄 {k}", callback_data=f"copy:{k}")
+        for k in list(COPY_ITEMS.keys())[:40]
+    ]
+    markup.add(*buttons)
+    lines = "\n".join(f"\u200e• {html.escape(k)}" for k in COPY_ITEMS.keys())
+    bot.send_message(message.chat.id, f"<b>القوالب المتاحة ({len(COPY_ITEMS)}):</b>\n{lines}", reply_markup=markup)
+
+
+@bot.callback_query_handler(func=lambda c: c.data and c.data.startswith("copy:"))
+def cb_copy(call):
+    key = call.data.split(":", 1)[1]
+    if key in COPY_ITEMS:
+        send_copyable(call.message.chat.id, key, COPY_ITEMS[key])
+        bot.answer_callback_query(call.id, "تم إرسال القالب")
+    else:
+        bot.answer_callback_query(call.id, "القالب غير موجود", show_alert=True)
+
+
+@bot.message_handler(commands=["copy"])
+def cmd_copy(message):
+    parts = (message.text or "").split(maxsplit=1)
+    if len(parts) < 2:
+        bot.reply_to(message, "الاستخدام: <code>/copy الاسم</code>")
+        return
+    key = parts[1].strip()
+    if key not in COPY_ITEMS:
+        bot.reply_to(message, "القالب غير موجود.")
+        return
+    send_copyable(message.chat.id, key, COPY_ITEMS[key])
+
+
+@bot.message_handler(commands=["addcopy"])
+def cmd_addcopy(message):
+    if not is_admin(message.from_user.id):
+        bot.reply_to(message, "هذا الأمر للأدمن فقط.")
+        return
+    raw = (message.text or "").replace("/addcopy", "", 1).strip()
+    if "|" not in raw:
+        bot.reply_to(message, "الصيغة: <code>/addcopy الاسم | النص</code>")
+        return
+    name, body = [x.strip() for x in raw.split("|", 1)]
+    if not name or not body:
+        bot.reply_to(message, "الاسم والنص مطلوبان.")
+        return
+    COPY_ITEMS[name] = body
+    save_json(TEMPLATES_FILE, COPY_ITEMS)
+    bot.reply_to(message, f"تم حفظ القالب <code>{html.escape(name)}</code>.")
+
+
+@bot.message_handler(commands=["delcopy"])
+def cmd_delcopy(message):
+    if not is_admin(message.from_user.id):
+        bot.reply_to(message, "هذا الأمر للأدمن فقط.")
+        return
+    parts = (message.text or "").split(maxsplit=1)
+    if len(parts) < 2:
+        bot.reply_to(message, "الاستخدام: <code>/delcopy الاسم</code>")
+        return
+    key = parts[1].strip()
+    if key in COPY_ITEMS:
+        del COPY_ITEMS[key]
+        save_json(TEMPLATES_FILE, COPY_ITEMS)
+        bot.reply_to(message, f"تم حذف القالب <code>{html.escape(key)}</code>.")
+    else:
+        bot.reply_to(message, "القالب غير موجود.")
+
+
+@bot.message_handler(commands=["cancel"])
+def cmd_cancel(message):
+    uid = message.from_user.id
+    if uid in PENDING_ADD:
+        del PENDING_ADD[uid]
+        bot.reply_to(message, "تم إلغاء إضافة القالب.", reply_markup=build_admin_keyboard() if is_admin(uid) else build_menu_keyboard("root", uid))
+    else:
+        bot.reply_to(message, "لا توجد عملية جارية.")
+
+
+@bot.message_handler(func=lambda m: m.from_user.id in PENDING_ADD)
+def handle_pending_add(message):
+    uid = message.from_user.id
+    if ADMIN_ID == 0 or uid != ADMIN_ID:
+        PENDING_ADD.pop(uid, None)
+        return
+    text = (message.text or "").strip()
+    state = PENDING_ADD[uid]
+    if state["step"] == "name":
+        if not text:
+            bot.reply_to(message, "الاسم لا يمكن أن يكون فارغاً.")
+            return
+        state["name"] = text
+        state["step"] = "body"
+        bot.reply_to(message, f"تمام، الاسم: <code>{html.escape(text)}</code>\nابعت الآن <b>نص القالب</b>.")
+    else:
+        name = state["name"]
+        COPY_ITEMS[name] = text
+        save_json(TEMPLATES_FILE, COPY_ITEMS)
+        del PENDING_ADD[uid]
+        bot.send_message(
+            message.chat.id,
+            f"تم حفظ القالب <code>{html.escape(name)}</code> بنجاح.",
+            reply_markup=build_admin_keyboard(),
+        )
+
+
+@bot.message_handler(func=lambda m: True)
+def handle_text(message):
+    uid = message.from_user.id
+    text = (message.text or "").strip()
+    current = USER_MENU.get(uid, "root")
+
+    if text == "⚙️ لوحة الأدمن" and ADMIN_ID != 0 and uid == ADMIN_ID:
+        USER_MODE_OVERRIDE.pop(uid, None)
+        bot.send_message(message.chat.id, "تمت العودة لوضع الأدمن.", reply_markup=build_admin_keyboard())
+        return
+
+    if text == "👤 تجربة كمستخدم":
+        if ADMIN_ID != 0 and uid == ADMIN_ID:
+            USER_MODE_OVERRIDE[uid] = "user"
+        USER_MENU[uid] = "root"
+        bot.send_message(message.chat.id, "تم التفعيل إلى وضع تجربة المستخدم.", reply_markup=build_menu_keyboard("root", uid))
+        return
+
+    if text == "🗂️ القوائم":
+        USER_MENU[uid] = "root"
+        bot.send_message(message.chat.id, "اختر القسم:", reply_markup=build_menu_keyboard("root", uid))
+        return
+
+    if text == "END | +" and is_admin(uid):
+        STATE["buttons_count"] = int(STATE.get("buttons_count", 0)) + 1
+        save_json(STATE_FILE, STATE)
+        bot.reply_to(message, f"تمت الإضافة. إجمالي الأزرار: {STATE['buttons_count']}")
+        return
+
+    if text == "⚙️ الإعدادات" and is_admin(uid):
+        bot.reply_to(
+            message,
+            f"<b>الإعدادات الحالية:</b>\n• Admin ID: <code>{ADMIN_ID}</code>\n• الترتيب: {STATE.get('layout', 'default')}\n• عدد القوالب: {len(COPY_ITEMS)}",
+        )
+        return
+
+    if text == "تغيير مكان الازرار" and is_admin(uid):
+        STATE["layout"] = "alt" if STATE.get("layout") == "default" else "default"
+        save_json(STATE_FILE, STATE)
+        bot.reply_to(message, f"تم تغيير الترتيب إلى: {STATE['layout']}")
+        return
+
+    if text == "➕ قالب جديد" and is_admin(uid):
+        PENDING_ADD[uid] = {"step": "name"}
+        bot.send_message(message.chat.id, "ابعت <b>اسم القالب</b> (مثال: <code>sec_malware</code>) أو /cancel للإلغاء.")
+        return
+
+    if text in ("📋 القوالب", "القوالب"):
+        cmd_list(message)
+        return
+
+    if text in ("🆔 الـ ID", "الـ ID"):
+        cmd_id(message)
+        return
+
+    if text in BUTTON_TO_MENU:
+        target = BUTTON_TO_MENU[text]
+        USER_MENU[uid] = target
+        bot.send_message(message.chat.id, f"القسم: <b>{html.escape(text)}</b>", reply_markup=build_menu_keyboard(target, uid))
+        return
+
+    if text == "🔙 رجوع":
+        parent = MENUS_DATA.get(current, {}).get("parent", "root")
+        USER_MENU[uid] = parent
+        bot.send_message(message.chat.id, "تم الرجوع.", reply_markup=build_menu_keyboard(parent, uid))
+        return
+
+    tpl_key = find_menu_item_template(current, text)
+    if tpl_key and tpl_key in COPY_ITEMS:
+        send_copyable(message.chat.id, text, COPY_ITEMS[tpl_key])
+        return
+
+    bot.reply_to(message, "اختر من الأزرار أو استخدم /menu أو /list.")
+
+
+if __name__ == "__main__":
+    print("BOT_RUNNING")
+    while True:
+        try:
+            bot.infinity_polling(skip_pending=True, timeout=30, long_polling_timeout=30)
+        except Exception as e:
+            print("POLL_ERR:", e)
+            time.sleep(5)
