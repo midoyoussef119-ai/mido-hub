@@ -3,13 +3,15 @@
   "short_name": "Mido Hub",
   "start_url": "./index.html",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#0b0f19",
-  "theme_color": "#38bdf8",
+  "theme_color": "#0b0f19",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/1087/1087840.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
