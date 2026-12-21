@@ -252,5 +252,17 @@
       navigator.serviceWorker.register('./sw.js');
     }
   </script>
+<!-- AUTO_IMPORTS_START -->
+<section id="auto-imports-box" style="margin:16px;padding:12px;border:1px solid #444;border-radius:10px">
+  <h3>ملفات البوتات المجمعة (Imports)</h3>
+  <div id="auto-imports-list">جاري التحميل...</div>
+  <script>
+    fetch('./imports/manifest.json').then(r=>r.json()).then(d=>{
+      const el = document.getElementById('auto-imports-list');
+      el.innerHTML = 'العدد: ' + d.count + '<ul>' + d.items.slice(0,200).map(i=>`<li><a href="./${i.path}">${i.name}</a></li>`).join('') + '</ul>';
+    }).catch(()=>{});
+  </script>
+</section>
+<!-- AUTO_IMPORTS_END -->
 </body>
 </html>
