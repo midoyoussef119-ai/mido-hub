@@ -21,4 +21,4 @@ self.addEventListener('fetch', (e) => {
   );
 });
 
-// cache-bust 20261221-2
+// cache-bust 20261221-3
