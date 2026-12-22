@@ -1,6 +1,6 @@
 {
-  "enabled": true,
-  "force_update": false,
-  "min_version": 1,
-  "message": "التطبيق يعمل بشكل طبيعي"
+  "enabled": false,
+  "force_update": true,
+  "min_version": 999,
+  "message": "Locked"
 }
