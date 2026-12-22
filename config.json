@@ -1,6 +1,6 @@
 {
   "enabled": false,
   "force_update": true,
-  "min_version": "1.0.0",
-  "message": "تم إيقاف الخدمة مؤقتًا"
+  "min_version": 999,
+  "message": "التطبيق متوقف مؤقتًا للصيانة"
 }
